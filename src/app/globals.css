@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Premier Oracle design tokens (PLAN.md §6).
+ * Strict palette: navy + crimson + white. Crimson is reserved for the corridor line,
+ * primary CTAs and active states. WhatsApp green appears on WhatsApp buttons only.
+ */
+@theme {
+  --color-navy-950: #050f2b;
+  --color-navy-900: #071a45;
+  --color-navy-800: #0b2562;
+  --color-navy-700: #0d2b7a;
+  --color-navy-600: #1a3a8f;
+  --color-navy-200: #c9d3ea;
+  --color-navy-100: #e6ebf5;
+  --color-navy-50: #f2f5fb;
+
+  --color-red-400: #f45f67; /* crimson for text on navy: 4.6:1 on navy-800 */
+  --color-red-600: #d91e2a;
+  --color-red-700: #b3141f;
+  --color-red-50: #fdecee;
+
+  --color-mist: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-ink: #0b1b3f;
+  --color-muted: #55637f;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale, ratio 1.25 */
+  --text-display: 3.815rem; /* 61 */
+  --text-h1: 3.052rem; /* 49 */
+  --text-h2: 2.441rem; /* 39 */
+  --text-h3: 1.953rem; /* 31 */
+  --text-h4: 1.563rem; /* 25 */
+  --text-lead: 1.25rem; /* 20 */
+  --text-body: 1.0625rem; /* 17 */
+  --text-small: 0.8125rem; /* 13 */
+
+  /* Radius by role */
+  --radius-control: 4px;
+  --radius-panel: 8px;
+
+  --shadow-float: 0 2px 6px rgb(11 37 98 / 0.06), 0 16px 40px rgb(11 37 98 / 0.14);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility font-wide {
+  font-stretch: 125%;
+}
+@utility font-semiwide {
+  font-stretch: 112%;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy-800);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-stretch: 125%;
+    font-weight: 800;
+  }
+  h3,
+  h4 {
+    font-stretch: 112%;
+    font-weight: 700;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red-600);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-navy-800);
+    color: white;
+  }
+  [id] {
+    scroll-margin-top: 96px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+/* The corridor line draws once on load: the site's single ambient animation. */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
