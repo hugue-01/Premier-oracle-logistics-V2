@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Alata, Instrument_Sans, Source_Code_Pro } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingContact } from "@/components/layout/floating-contact";
@@ -8,8 +8,10 @@ import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// One family: Archivo variable, using its width axis (expanded for display, normal for body).
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+// Stitch design system: Alata (display), Instrument Sans (text), Source Code Pro (reference numbers).
+const alata = Alata({ variable: "--font-alata", subsets: ["latin"], weight: "400" });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
+const sourceCode = Source_Code_Pro({ variable: "--font-source-code", subsets: ["latin"], weight: ["500"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${alata.variable} ${instrument.variable} ${sourceCode.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <a
           href="#main"

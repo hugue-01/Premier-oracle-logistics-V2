@@ -66,7 +66,7 @@ export function Logo({ className, onDark }: { className?: string; onDark?: boole
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Emblem className="h-10 w-auto" tone={onDark ? "white" : "color"} />
       <span className="flex flex-col leading-none">
-        <span className="font-wide text-[16px] font-extrabold tracking-tight">
+        <span className="font-title text-[17px] font-bold tracking-tight">
           <span className={onDark ? "text-white" : "text-navy-800"}>PREMIER </span>
           <span className={onDark ? "text-red-400" : "text-red-600"}>ORACLE</span>
         </span>

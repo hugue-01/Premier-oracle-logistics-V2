@@ -15,6 +15,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
+        band
         title="Services"
         intro="Everything between your supplier's warehouse and your door: freight by sea, air and road, storage, and customs clearing at published fees."
         actions={

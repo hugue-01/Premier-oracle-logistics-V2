@@ -42,7 +42,7 @@ export function FaqSection() {
     mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   return (
-    <Section id="faq">
+    <Section id="faq" tone="mist">
       <Container>
         <Split
           aside={

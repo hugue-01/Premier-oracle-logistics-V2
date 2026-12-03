@@ -31,33 +31,34 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
+        band
         title="Logistics solutions for a connected world"
         intro={`${site.name} is a Kigali-based freight forwarder and customs agent. We move goods for importers and exporters between Rwanda and the rest of the world, and clear them through customs at published fees.`}
         aside={
-          <div className="flex items-center justify-center rounded-panel border border-line bg-mist p-10">
-            <Emblem className="h-32 w-auto" />
+          <div className="flex items-center justify-center rounded-panel border border-white/15 p-10">
+            <Emblem tone="white" className="h-32 w-auto" />
           </div>
         }
       />
 
       {/* PLACEHOLDER: mission and vision drafted from the brand badge; confirm wording with Premier Oracle. */}
-      <Section tone="navy">
+      <Section tone="mist">
         <Container className="grid gap-12 md:grid-cols-2">
           <div>
             <h2 className="text-h3">Our mission</h2>
-            <p className="mt-4 text-lead leading-relaxed text-white/80">
+            <p className="mt-4 text-lead leading-relaxed text-ink">
               To move our clients&apos; cargo safely, on time and at a price they can check, from the supplier&apos;s
               door to theirs.
             </p>
           </div>
           <div>
             <h2 className="text-h3">Our vision</h2>
-            <p className="mt-4 text-lead leading-relaxed text-white/80">
+            <p className="mt-4 text-lead leading-relaxed text-ink">
               To be the most trusted link between Rwandan businesses and the suppliers and markets they trade with.
             </p>
           </div>
-          <p className="font-wide text-h4 font-extrabold italic md:col-span-2">
-            Your Cargo… <span className="text-red-400">Our Priority!</span>
+          <p className="font-display text-h3 text-navy-800 md:col-span-2">
+            Your Cargo. <span className="text-red-600">Our Priority.</span>
           </p>
         </Container>
       </Section>

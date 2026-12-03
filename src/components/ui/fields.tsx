@@ -135,9 +135,11 @@ export function Segmented<T extends string>({
   options,
   onChange,
   className,
+  hideLegend,
 }: {
   name: string;
   legend: string;
+  hideLegend?: boolean;
   value: T;
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
@@ -145,7 +147,7 @@ export function Segmented<T extends string>({
 }) {
   return (
     <fieldset className={className}>
-      <legend className="mb-2 text-[15px] font-semibold text-navy-800">{legend}</legend>
+      <legend className={hideLegend ? "sr-only" : "mb-2 text-[15px] font-semibold text-navy-800"}>{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <label key={o.value} className="relative">

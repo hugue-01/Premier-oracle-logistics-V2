@@ -4,6 +4,7 @@ import { Container, Section } from "@/components/ui/layout";
 import { CustomsTariff } from "@/components/rates/customs-tariff";
 import { AirTable, FreightFootnote, RoadTable, SeaFclTable, SeaLclTable } from "@/components/rates/freight-tables";
 import { RatesTabs } from "@/components/rates/rates-tabs";
+import { HeaderFacts, PageHeader } from "@/components/ui/page-header";
 import { TARIFF_META } from "@/data/tariffs/rwaffa-2026";
 import { FREIGHT_META } from "@/data/freight-rates";
 import { formatDate } from "@/lib/format";
@@ -16,15 +17,6 @@ export const metadata: Metadata = {
     "Published customs clearing fees from the RWAFFA 2026 tariff, plus indicative sea, air and road freight rates to Kigali.",
 };
 
-function Fact({ term, children }: { term: string; children: React.ReactNode }) {
-  return (
-    <div className="border-t border-line pt-4">
-      <dt className="text-small text-muted">{term}</dt>
-      <dd className="mt-1 font-semibold text-navy-800">{children}</dd>
-    </div>
-  );
-}
-
 function FreightIntro({ children }: { children: React.ReactNode }) {
   return <p className="mb-8 max-w-[62ch] text-muted">{children}</p>;
 }
@@ -32,27 +24,23 @@ function FreightIntro({ children }: { children: React.ReactNode }) {
 export default function RatesPage() {
   return (
     <>
-      <Section className="pb-10 lg:pb-12">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h1 className="text-[2.5rem] sm:text-h1">Rates and customs fees</h1>
-              <p className="mt-5 max-w-[34rem] text-lead leading-relaxed text-muted">
-                Clearing fees follow the official RWAFFA tariff, so you know the agent fee before your goods arrive.
-                Freight rates are a guide; we confirm them when we book space.
-              </p>
-            </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-5">
-              <Fact term="Customs tariff">RWAFFA 2026</Fact>
-              <Fact term="Valid until">{formatDate(TARIFF_META.validUntil)}</Fact>
-              <Fact term="VAT on clearing fees">18%</Fact>
-              <Fact term="Freight rates updated">{formatDate(FREIGHT_META.updated)}</Fact>
-            </dl>
-          </div>
-        </Container>
-      </Section>
+      <PageHeader
+        band
+        title="Rates and customs fees"
+        intro="Clearing fees follow the official RWAFFA tariff, so you know the agent fee before your goods arrive. Freight rates are a guide; we confirm them when we book space."
+        below={
+          <HeaderFacts
+            facts={[
+              { term: "Customs tariff", value: "RWAFFA 2026" },
+              { term: "Valid until", value: formatDate(TARIFF_META.validUntil) },
+              { term: "VAT on clearing fees", value: "18%" },
+              { term: "Freight rates updated", value: formatDate(FREIGHT_META.updated), accent: FREIGHT_META.indicative },
+            ]}
+          />
+        }
+      />
 
-      <Section className="pt-0 lg:pt-0">
+      <Section>
         <Container>
           <RatesTabs
             tabs={[
@@ -121,7 +109,7 @@ export default function RatesPage() {
       <Section tone="navy">
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <h2 className="text-[2rem] sm:text-h2">Need a price for your exact cargo?</h2>
+            <h2 className="text-[1.75rem] sm:text-h2">Need a price for your exact cargo?</h2>
             <p className="mt-4 max-w-[34rem] text-lead text-white/75">
               Volumes, regular shipments and special cargo get a tailored rate. Send us the details.
             </p>
