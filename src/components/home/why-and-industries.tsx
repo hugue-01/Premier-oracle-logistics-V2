@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container, Section, SectionHeading, Split } from "@/components/ui/layout";
 
@@ -67,10 +68,21 @@ export function Industries() {
       <Container>
         <Split
           aside={
-            <SectionHeading
-              title="Cargo we move"
-              intro="Your goods' customs category sets the clearing fee."
-            />
+            <>
+              <SectionHeading
+                title="Cargo we move"
+                intro="Your goods' customs category sets the clearing fee."
+              />
+              {/* Photo supplied by the client (2026-12-03). Low resolution: swap for a larger original when available. */}
+              <Image
+                src="/photos/container-ship-at-sea.jpg"
+                alt="Container ship loaded with colourful containers sailing on open sea"
+                width={738}
+                height={402}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="mt-8 aspect-[738/402] w-full rounded-[20px] object-cover"
+              />
+            </>
           }
         >
           <ul className="grid gap-x-10 sm:grid-cols-2">
