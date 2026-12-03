@@ -24,27 +24,26 @@ export default function BookPage() {
   return (
     <>
       <PageHeader
-        band
         title="Book a shipment"
         intro={
           <>
-            Tell us what to move, from where and when. Not sure of the price yet?{" "}
-            <Link href="/quote" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            What, from where and when. Need a price first?{" "}
+            <Link href="/quote" className="font-semibold text-navy-800 underline decoration-navy-200 underline-offset-4 hover:decoration-navy-800">
               Get an instant quote
-            </Link>{" "}
-            first.
+            </Link>
+            .
           </>
         }
       />
-      <Section tone="mist">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <Section className="pt-0 lg:pt-0">
+        <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <BookingForm today={today} />
           </div>
           <aside className="lg:col-span-4">
-            <div className="rounded-panel bg-navy-800 p-6 text-white lg:sticky lg:top-28 lg:p-7">
-              <h2 className="text-h3 text-white">What happens next</h2>
-              <CorridorLine label="Booking steps" stations={steps} numbered vertical onDark className="mt-6" />
+            <div className="rounded-panel bg-mist p-6 lg:sticky lg:top-28">
+              <h2 className="text-h4">What happens next</h2>
+              <CorridorLine label="Booking steps" stations={steps} numbered vertical className="mt-6" />
             </div>
           </aside>
         </Container>

@@ -6,14 +6,14 @@ type Variant = "primary" | "secondary" | "inverse" | "ghost" | "whatsapp";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control font-semibold font-title whitespace-nowrap transition-[background-color,color,border-color] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold font-semiwide whitespace-nowrap transition-[background-color,color,border-color] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary: "bg-red-600 text-white hover:bg-red-700",
   secondary: "border border-navy-800 text-navy-800 bg-white hover:bg-navy-800 hover:text-white",
   inverse: "border border-white/45 text-white hover:bg-white hover:text-navy-800",
   ghost: "text-navy-800 hover:bg-navy-50",
-  whatsapp: "bg-whatsapp text-navy-800 hover:brightness-95",
+  whatsapp: "bg-whatsapp text-[#063b1d] hover:brightness-95",
 };
 
 const sizes: Record<Size, string> = {

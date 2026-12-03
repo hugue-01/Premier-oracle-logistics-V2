@@ -32,10 +32,13 @@ export function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="group flex h-14 items-center gap-2 rounded-full bg-whatsapp pl-4 pr-4 text-navy-800 shadow-[0_8px_24px_rgb(37_211_102/0.35)] transition-transform hover:scale-[1.03]"
+        className="group flex h-14 items-center rounded-full bg-whatsapp px-4 text-[#063b1d] shadow-[0_8px_24px_rgb(37_211_102/0.35)]"
       >
-        <WhatsAppGlyph className="size-6" />
-        <span className="hidden text-sm font-semibold sm:inline">Chat on WhatsApp</span>
+        <WhatsAppGlyph className="size-6 shrink-0" />
+        {/* Icon only at rest; the label slides out on hover or keyboard focus (pointer devices only). */}
+        <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-[max-width,opacity,margin] duration-300 ease-[var(--ease-out-soft)] [@media(hover:hover)]:group-hover:ml-2 [@media(hover:hover)]:group-hover:max-w-[10rem] [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[10rem] group-focus-visible:opacity-100">
+          Chat on WhatsApp
+        </span>
       </a>
     </div>
   );

@@ -11,7 +11,6 @@ export type ServicePage = {
   included: { title: string; body: string }[];
   steps: { name: string; detail: string }[];
   documents?: string[];
-  benefits: string[];
   faqs: Faq[];
   /** Which tariff rows to show, by item id */
   tariffItems?: string[];
@@ -22,14 +21,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "freight-forwarding": {
     metaDescription:
       "Freight forwarding from China, the Gulf, India, Turkey and Europe to Kigali: carrier booking, consolidation, documents and delivery.",
-    lead: "You buy from a supplier abroad; we organise everything between their warehouse and yours. One booking covers the carrier, the paperwork, the border and the last kilometre.",
+    lead: "One booking covers the carrier, the paperwork, the border and the last kilometre.",
     included: [
-      { title: "Carrier booking", body: "We compare sea, air and road options and book space on the one that fits your deadline and budget." },
-      { title: "Supplier coordination", body: "We agree pick-up dates and packing with your supplier, in English or with our partners in China." },
-      { title: "Consolidation", body: "Buying from several suppliers? We gather their goods into one container and one set of documents." },
-      { title: "Shipping documents", body: "We check the invoice, packing list and bill of lading before departure, so errors don't surface at customs." },
-      { title: "Cargo insurance", body: "On request, we arrange marine cargo insurance for the full journey." },
-      { title: "Milestone updates", body: "You get an update when the cargo departs, arrives at port, crosses the border and clears customs." },
+      { title: "Carrier booking", body: "Sea, air or road, booked to fit your deadline." },
+      { title: "Supplier coordination", body: "Pick-up dates and packing agreed with your supplier." },
+      { title: "Consolidation", body: "Several suppliers, one container, one set of documents." },
+      { title: "Shipping documents", body: "Checked before departure, not at customs." },
+      { title: "Cargo insurance", body: "Marine cargo cover for the full journey, on request." },
+      { title: "Milestone updates", body: "Departure, port, border and customs." },
     ],
     steps: [
       { name: "Quote", detail: "Tell us the supplier, goods and deadline." },
@@ -39,12 +38,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
       { name: "Kigali", detail: "Border, customs and delivery to your door." },
     ],
     documents: ["Commercial invoice", "Packing list", "Bill of lading or air waybill", "Certificate of origin, where it reduces duty", "Permits for regulated goods"],
-    benefits: [
-      "One contact from supplier to door",
-      "Fewer suppliers' shipments to clear separately",
-      "Documents checked before they cause delays",
-      "A route chosen for your deadline, not ours",
-    ],
     faqs: [
       { q: "Can you collect from my supplier in China?", a: "Yes. We arrange pick-up from the supplier's factory or warehouse and deliver to the port or airport of loading." },
       { q: "What is consolidation?", a: "When you buy from several suppliers, we collect their goods into one container. You pay one freight bill and clear one set of documents in Kigali." },
@@ -55,14 +48,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "air-sea-logistics": {
     metaDescription:
       "Sea freight in full and shared containers via Dar es Salaam and Mombasa, and air cargo to Kigali International. Published indicative rates.",
-    lead: "Most of Rwanda's imports arrive by sea through Dar es Salaam or Mombasa and finish the journey by road. When time matters more than cost, air cargo lands directly at Kigali International.",
+    lead: "Sea through Dar es Salaam or Mombasa for cost. Air straight to Kigali for speed.",
     included: [
-      { title: "Full containers (FCL)", body: "20' and 40' high cube containers from the main ports in Asia, the Gulf, India, Turkey and Europe." },
-      { title: "Shared containers (LCL)", body: "For smaller loads, pay only for the space you use, by volume or weight." },
-      { title: "Air cargo", body: "From major hubs to Kigali International (KGL), charged on actual or volume weight." },
-      { title: "Port handling", body: "We manage discharge, port charges and transit documents at Dar es Salaam and Mombasa." },
-      { title: "Onward trucking", body: "Containers and shared cargo trucked to Kigali on the Central or Northern corridor." },
-      { title: "Special cargo", body: "Out-of-gauge, heavy or temperature-sensitive cargo, quoted case by case." },
+      { title: "Full containers (FCL)", body: "20' and 40' HQ from Asia, the Gulf, India and Europe." },
+      { title: "Shared containers (LCL)", body: "Pay only for the space you use." },
+      { title: "Air cargo", body: "Major hubs to Kigali (KGL)." },
+      { title: "Port handling", body: "Discharge, port charges and transit documents." },
+      { title: "Onward trucking", body: "To Kigali on either corridor." },
+      { title: "Special cargo", body: "Out-of-gauge, heavy or chilled, quoted case by case." },
     ],
     steps: [
       { name: "Choose the mode", detail: "Sea for cost, air for speed. We help you weigh it up." },
@@ -72,12 +65,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
       { name: "Delivery", detail: "Customs clearance and delivery in Rwanda." },
     ],
     documents: ["Commercial invoice", "Packing list", "Bill of lading (sea) or air waybill (air)", "Dangerous goods declaration, if applicable"],
-    benefits: [
-      "Published indicative rates for every lane",
-      "Transit times shown before you book",
-      "Shared containers for loads from 1 CBM",
-      "Air freight priced on actual or volume weight, whichever is greater",
-    ],
     faqs: [
       { q: "When is air freight worth it?", a: "For urgent, valuable or light goods. Air is several times dearer per kilo, but arrives in days rather than weeks and saves on storage and interest." },
       { q: "What is a CBM?", a: "A cubic metre: length × width × height of your packages in metres. Shared containers are priced per CBM, with 1 tonne counted as 1 CBM." },
@@ -88,26 +75,20 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "ground-transport": {
     metaDescription:
       "Trucking from Dar es Salaam and Mombasa to Kigali, regional runs to Goma, Kampala and Bujumbura, and door-to-door delivery across Rwanda.",
-    lead: "Every sea shipment to Rwanda finishes by road. We truck containers and loose cargo from the coast, run regional routes to neighbouring countries and deliver to your door anywhere in Rwanda.",
+    lead: "Trucks from the coast, regional runs, and delivery anywhere in Rwanda.",
     included: [
-      { title: "Port to Kigali", body: "Containers and loose cargo from Dar es Salaam via Rusumo, or Mombasa via Malaba and Gatuna." },
-      { title: "Regional runs", body: "Kigali to Goma, Kampala and Bujumbura, and transit cargo through Rwanda." },
-      { title: "Full or shared trucks", body: "Book a whole 20' or 40' truck, or pay per CBM on a shared truck." },
-      { title: "Door-to-door delivery", body: "Delivery to your warehouse, shop or site, in Kigali or up-country." },
-      { title: "Off-loading help", body: "Labour to off-load at your premises when you need it." },
-      { title: "Border paperwork", body: "Transit documents and border formalities handled with the clearance." },
+      { title: "Port to Kigali", body: "From Dar es Salaam via Rusumo, or Mombasa via Gatuna." },
+      { title: "Regional runs", body: "Goma, Kampala, Bujumbura and transit through Rwanda." },
+      { title: "Full or shared trucks", body: "A whole truck, or pay per CBM." },
+      { title: "Door-to-door delivery", body: "Warehouse, shop or site, in Kigali or up-country." },
+      { title: "Off-loading help", body: "Labour at your premises when you need it." },
+      { title: "Border paperwork", body: "Transit documents handled with the clearance." },
     ],
     steps: [
       { name: "Book", detail: "Tell us the pick-up point, cargo and date." },
       { name: "Load", detail: "The truck collects at port, depot or warehouse." },
       { name: "Border", detail: "We handle transit documents at the crossing." },
       { name: "Deliver", detail: "Delivered and signed for at your address." },
-    ],
-    benefits: [
-      "Both coastal corridors covered",
-      "Full trucks or shared space",
-      "Delivery outside Kigali",
-      "Clearance and trucking from one team",
     ],
     faqs: [
       { q: "How long does trucking from Dar es Salaam take?", a: "Usually three to five days to Kigali, depending on the border and road conditions." },
@@ -120,26 +101,20 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "warehousing-distribution": {
     metaDescription:
       "Bonded and local warehousing in Rwanda with partial releases and distribution, so you pay duties only when you sell.",
-    lead: "Store goods under customs bond and pay duties only when you release them, or keep stock locally and let us deliver to your customers as orders come in.",
+    lead: "Store under bond and pay duties only when you release your goods.",
     included: [
-      { title: "Bonded storage", body: "Goods entered under a warehousing declaration (WH7) wait in bond with duties deferred." },
-      { title: "Partial releases", body: "Release part of a consignment at a time with a partial declaration, paying duties only on what leaves." },
-      { title: "Receiving and inspection", body: "We count and check goods on arrival and report damage or shortages." },
-      { title: "Stock records", body: "Regular stock reports so you know what is in the warehouse." },
-      { title: "Pick, pack and deliver", body: "We prepare orders and deliver to your customers across Rwanda." },
-      { title: "Transit storage", body: "Short-term storage for cargo moving on to neighbouring countries." },
+      { title: "Bonded storage", body: "Duties deferred under WH7." },
+      { title: "Partial releases", body: "Release what you need, pay duty on that only." },
+      { title: "Receiving and inspection", body: "Counted and checked on arrival." },
+      { title: "Stock records", body: "Regular reports on what is in store." },
+      { title: "Pick, pack and deliver", body: "Orders prepared and delivered across Rwanda." },
+      { title: "Transit storage", body: "Short stays for cargo moving on." },
     ],
     steps: [
       { name: "Arrive", detail: "Cargo is received and entered under WH7 or locally." },
       { name: "Store", detail: "Goods are counted, recorded and stored." },
       { name: "Release", detail: "You ask for a release; we lodge the declaration." },
       { name: "Deliver", detail: "We deliver to you or your customers." },
-    ],
-    benefits: [
-      "Pay duties when you sell, not when goods land",
-      "Release stock in parts",
-      "One team for storage, clearance and delivery",
-      "Fees from the published RWAFFA tariff",
     ],
     faqs: [
       { q: "What is a bonded warehouse?", a: "A warehouse approved by customs where imported goods can be stored before duties are paid. Duties fall due when goods are released for use in Rwanda." },
@@ -152,14 +127,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "customs-clearing": {
     metaDescription:
       "Customs clearing in Rwanda at the published RWAFFA 2026 agent fees: IM4, T1, WH7, IM5 and export declarations, classification and release.",
-    lead: "We prepare and lodge your declaration, agree the tariff classification and value with customs, and get your goods released. Our fees are the published RWAFFA 2026 tariff, so you can check them before you book.",
+    lead: "Declaration, classification and release, at published RWAFFA 2026 fees.",
     included: [
-      { title: "Declarations", body: "Import (IM4), transit (T1), warehousing (WH7), temporary import (IM5), export and re-export." },
-      { title: "Tariff classification", body: "We classify your goods correctly so the right duty rate applies." },
-      { title: "Valuation", body: "We prepare the customs value from your invoice, freight and insurance costs." },
-      { title: "Permits and exemptions", body: "We help with permits for regulated goods and the exemption procedure where it applies." },
-      { title: "Duty estimate", body: "Before your goods arrive, we estimate the duties and taxes you will pay the RRA." },
-      { title: "Release and handover", body: "Once duties are paid, we collect the release and hand over the goods or deliver them." },
+      { title: "Declarations", body: "IM4, T1, WH7, IM5, export and re-export." },
+      { title: "Tariff classification", body: "The right code, so the right duty applies." },
+      { title: "Valuation", body: "Customs value from invoice, freight and insurance." },
+      { title: "Permits and exemptions", body: "Permits for regulated goods, exemptions where they apply." },
+      { title: "Duty estimate", body: "Duties and taxes estimated before arrival." },
+      { title: "Release and handover", body: "Release collected, goods handed over or delivered." },
     ],
     steps: [
       { name: "Documents", detail: "You send the invoice, packing list and bill of lading." },
@@ -169,12 +144,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
       { name: "Release", detail: "Goods are released and delivered." },
     ],
     documents: ["Commercial invoice", "Packing list", "Bill of lading or air waybill", "Certificate of origin, for EAC or COMESA preferences", "Import permit or certificate for regulated goods"],
-    benefits: [
-      "Agent fees fixed by the RWAFFA tariff",
-      "Duties estimated before arrival",
-      "Correct classification first time",
-      "Clearance and delivery from one team",
-    ],
     faqs: [
       { q: "How much does clearing cost?", a: "Our agent fee depends on your cargo's category and declaration type, from the RWAFFA 2026 tariff, plus 18% VAT. Use the fee checker or the estimator for your exact case." },
       { q: "Are duties included in your fee?", a: "No. Duties and taxes are paid to the Rwanda Revenue Authority. We estimate them for you before your goods arrive." },

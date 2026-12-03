@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         aside={
           <div className="rounded-panel bg-navy-800 p-6 text-white sm:p-8">
             <ServiceIcon name={s.icon} className="size-8 text-white" />
-            <p className="font-display mt-5 text-h4">{s.short}</p>
+            <p className="font-wide mt-5 text-h4 font-extrabold">{s.short}</p>
             <ul className="mt-5 space-y-2.5">
               {s.facts.map((f) => (
                 <li key={f} className="flex gap-3 text-[15px] text-white/85">
@@ -81,16 +81,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Section tone="mist">
         <Container>
-          <Split aside={<SectionHeading title="What's included" />}>
-            <dl className="grid gap-x-10 sm:grid-cols-2">
-              {page.included.map((i) => (
-                <div key={i.title} className="border-t border-navy-800 py-6">
-                  <dt className="font-title text-lead font-bold text-navy-800">{i.title}</dt>
-                  <dd className="mt-2 text-muted">{i.body}</dd>
-                </div>
-              ))}
-            </dl>
-          </Split>
+          <SectionHeading center title="What's included" />
+          <dl className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {page.included.map((i) => (
+              <div key={i.title} className="border-t-2 border-navy-800 pt-5">
+                <dt className="text-[1.15rem] font-bold text-navy-800">{i.title}</dt>
+                <dd className="mt-1 text-[15px] text-muted">{i.body}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </Section>
 
@@ -101,12 +100,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Container>
       </Section>
 
-      <Section tone="mist">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          {page.documents && (
-            <div>
-              <h2 className="text-h3">Documents you&apos;ll need</h2>
-              <ul className="mt-6 divide-y divide-line border-y border-line">
+      {page.documents && (
+        <Section tone="mist">
+          <Container>
+            <Split
+              aside={<SectionHeading title="Documents you'll need" intro="Not sure? Send us the invoice and we'll tell you." />}
+            >
+              <ul className="divide-y divide-line border-y border-line">
                 {page.documents.map((d) => (
                   <li key={d} className="flex gap-3 py-3.5 text-ink">
                     <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-red-600" />
@@ -114,31 +114,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[15px] text-muted">Not sure what applies to your goods? Send us the invoice and we&apos;ll tell you.</p>
-            </div>
-          )}
-          <div>
-            <h2 className="text-h3">Why it helps</h2>
-            <ul className="mt-6 space-y-4">
-              {page.benefits.map((b) => (
-                <li key={b} className="flex gap-3 text-lead text-ink">
-                  <Check aria-hidden className="mt-1 size-5 shrink-0 text-navy-800" strokeWidth={2.5} />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </Section>
+            </Split>
+          </Container>
+        </Section>
+      )}
 
       {page.tariffItems && (
-        <Section>
+        <Section tone={page.documents ? "white" : "mist"}>
           <Container>
             <Split
               aside={
                 <SectionHeading
                   title="Related clearing fees"
-                  intro="Minimum agent fees from the RWAFFA 2026 tariff. VAT at 18% is added."
+                  intro="RWAFFA 2026 minimum agent fees, plus 18% VAT."
                 />
               }
             >
@@ -172,9 +160,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       )}
 
-      <Section tone={page.tariffItems ? "mist" : "white"}>
+      {/* Alternate white and mist whichever optional sections this service has */}
+      <Section tone={(page.documents ? 1 : 0) + (page.tariffItems ? 1 : 0) === 1 ? "white" : "mist"}>
         <Container>
-          <Split aside={<SectionHeading title="Questions about this service" />}>
+          <Split aside={<SectionHeading title="Questions" />}>
             <FaqAccordion items={page.faqs} />
           </Split>
           <JsonLd data={faqLd} />

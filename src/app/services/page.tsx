@@ -15,18 +15,15 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        band
         title="Services"
-        intro="Everything between your supplier's warehouse and your door: freight by sea, air and road, storage, and customs clearing at published fees."
+        intro="Five services, one team. Use one or all of them."
         actions={
           <ButtonLink href="/quote" size="lg">
             Get an instant quote
           </ButtonLink>
         }
       />
-      <div className="border-t border-line">
-        <Services />
-      </div>
+      <Services heading={false} />
       <ClosingCta />
     </>
   );

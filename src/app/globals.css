@@ -20,61 +20,61 @@
   --color-red-700: #b3141f;
   --color-red-50: #fdecee;
 
-  --color-navy-tint: #eff0ff; /* primary-container (Stitch) */
-
   --color-mist: #f8fafc;
-  --color-line: #e1e1ee; /* outline-subtle */
-  --color-line-strong: #c5c6d1; /* outline */
-  --color-ink: #191b24; /* body text */
-  --color-muted: #444650; /* secondary text */
+  --color-line: #e2e8f0;
+  --color-ink: #0b1b3f;
+  --color-muted: #55637f;
   --color-whatsapp: #25d366;
 
-  /* Fonts (Stitch design system): Alata display, Instrument Sans text, Source Code Pro references */
-  --font-display: var(--font-alata), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-source-code), ui-monospace, monospace;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale (Stitch): display 48, headline-lg 36, headline-md 24, title 20 */
-  --text-display: 3.25rem; /* 52 */
-  --text-h1: 3rem; /* 48 */
-  --text-h2: 2.25rem; /* 36 */
-  --text-h3: 1.5rem; /* 24 */
-  --text-h4: 1.25rem; /* 20 */
-  --text-lead: 1.125rem; /* 18 */
+  /* Type scale, ratio 1.25 */
+  --text-display: 3.815rem; /* 61 */
+  --text-h1: 3.052rem; /* 49 */
+  --text-h2: 2.441rem; /* 39 */
+  --text-h3: 1.953rem; /* 31 */
+  --text-h4: 1.563rem; /* 25 */
+  --text-lead: 1.25rem; /* 20 */
   --text-body: 1.0625rem; /* 17 */
-  --text-small: 0.875rem; /* 14 */
+  --text-small: 0.8125rem; /* 13 */
 
-  /* Radius by role (Stitch): 6px controls, 8px panels */
-  --radius-control: 6px;
-  --radius-panel: 8px;
+  /* Radius by role */
+  --radius-control: 12px; /* inputs, selects, small controls */
+  --radius-panel: 16px;
 
   --shadow-float: 0 2px 6px rgb(11 37 98 / 0.06), 0 16px 40px rgb(11 37 98 / 0.14);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Display face for headings, big figures and the wordmark */
-@utility font-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* Schibsted Grotesk has no width axis: these now tighten tracking for display and UI labels. */
+@utility font-wide {
+  letter-spacing: -0.02em;
 }
-/* Titles, labels and buttons in the text face */
-@utility font-title {
-  font-family: var(--font-sans);
-}
-/* Dashed corridor leg (sea legs, upcoming legs). Draws in currentColor, horizontal or vertical. */
-@utility leg-dashed {
-  background-image: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 14px);
-  @media (width < 40rem) {
-    background-image: repeating-linear-gradient(180deg, currentColor 0 8px, transparent 8px 14px);
-  }
-}
-@utility leg-dashed-v {
-  background-image: repeating-linear-gradient(180deg, currentColor 0 8px, transparent 8px 14px);
+@utility font-semiwide {
+  letter-spacing: -0.005em;
 }
 @utility tnum {
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Site header. --p (0..1) is written by header.tsx from the scroll position on every frame,
+ * so the frosting follows the scroll exactly. No CSS transitions on purpose.
+ * No border: the hairline is a shadow, so the bar is exactly 72px and the hero tucks under it cleanly.
+ */
+.site-header {
+  --p: 0;
+  --hdr-fg: var(--color-navy-800);
+  background-color: rgb(255 255 255 / calc(var(--p) * 0.72));
+  -webkit-backdrop-filter: blur(calc(var(--p) * 14px)) saturate(calc(1 + var(--p) * 0.4));
+  backdrop-filter: blur(calc(var(--p) * 14px)) saturate(calc(1 + var(--p) * 0.4));
+  box-shadow:
+    0 1px 0 rgb(226 232 240 / calc(var(--p) * 0.9)),
+    0 6px 24px rgb(11 37 98 / calc(var(--p) * 0.08));
+}
+.site-header[data-tone="dark"] {
+  --hdr-fg: color-mix(in oklab, var(--color-navy-800) calc(var(--p) * 100%), white);
 }
 
 @layer base {
@@ -87,28 +87,25 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.55;
+    line-height: 1.6;
   }
   h1,
   h2,
   h3,
   h4 {
     color: var(--color-navy-800);
-    line-height: 1.17;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  /* Alata has a single (regular) weight; its confident shapes carry the hierarchy */
   h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
+  h3,
   h4 {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: 0;
+    font-weight: 700;
   }
   p {
     text-wrap: pretty;
@@ -159,10 +156,20 @@
     height: 0;
   }
 }
-@keyframes pop-in {
+/* Corridor map: dashes drift back along each path, i.e. from the coast towards Kigali. */
+@keyframes corridor-flow {
+  to {
+    stroke-dashoffset: 44.1;
+  }
+}
+@keyframes kigali-ping {
   from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
     opacity: 0;
-    transform: scale(0.6);
   }
 }
 @keyframes grow-x {

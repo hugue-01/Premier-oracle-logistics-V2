@@ -68,8 +68,8 @@ export default function StyleGuide() {
           </Split>
 
           <Split className="mt-20" aside={<h2 className="text-h3">Type</h2>}>
-            <p className="font-display text-h1 leading-[1.05] text-navy-800">Archivo, expanded 800</p>
-            <p className="font-title mt-4 text-h4 font-bold text-navy-800">Archivo, semi-expanded 700</p>
+            <p className="font-wide text-h1 font-extrabold leading-[1.05] text-navy-800">Archivo, expanded 800</p>
+            <p className="font-semiwide mt-4 text-h4 font-bold text-navy-800">Archivo, semi-expanded 700</p>
             <p className="mt-4 max-w-[62ch] text-body text-ink">
               Body copy in Archivo at normal width. From the port of loading to your door in Kigali, we handle freight,
               documents and customs clearance so your cargo arrives when you planned it.
@@ -102,7 +102,7 @@ export default function StyleGuide() {
               {services.map((s) => (
                 <li key={s.slug} className="flex items-center gap-5 py-5">
                   <ServiceIcon name={s.icon} className="size-6 text-navy-700" />
-                  <span className="font-title text-lead font-bold text-navy-800">{s.title}</span>
+                  <span className="font-semiwide text-lead font-bold text-navy-800">{s.title}</span>
                   <span className="ml-auto hidden text-muted sm:block">{s.short}</span>
                 </li>
               ))}

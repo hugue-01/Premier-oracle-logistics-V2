@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/page-header";
+import { Container } from "@/components/ui/layout";
 import { QuoteBuilder, type QuoteMode } from "@/components/quote/quote-builder";
 
 export const metadata: Metadata = {
@@ -29,11 +29,12 @@ export default async function QuotePage({
 
   return (
     <>
-      <PageHeader
-        band
-        title="Get an instant quote"
-        intro="Pick your route and cargo to see freight and customs clearing costs together. Clearing fees come from the official RWAFFA tariff; freight is a guide until we confirm space."
-      />
+      <Container className="pb-10 pt-14 lg:pb-14 lg:pt-20">
+        <h1 className="text-[2.5rem] sm:text-h1">Instant quote</h1>
+        <p className="mt-5 max-w-[38rem] text-lead leading-relaxed text-muted">
+          Freight and customs clearing, priced together. Pick your route and cargo.
+        </p>
+      </Container>
       <QuoteBuilder key={`${mode}-${sp.lane ?? ""}`} initialMode={mode} initialLane={sp.lane} />
     </>
   );

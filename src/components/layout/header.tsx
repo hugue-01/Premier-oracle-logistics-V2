@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronDown, Menu, PackageSearch, Phone, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -14,33 +14,54 @@ import { cn } from "@/lib/cn";
 
 export function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
 
+  // The bar's look is tied to the scroll position itself, not to a timed transition:
+  // --p runs from 0 at the very top to 1 after FADE_PX of scroll, frame by frame, at whatever speed the page moves.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / FADE_PX));
+      el.style.setProperty("--p", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
+  // At the top of the page the bar has no surface and takes the colour of the section under it
+  // (the navy hero on the home page, white elsewhere). See .site-header in globals.css.
+  const dark = pathname === "/";
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 transition-shadow duration-200",
-        scrolled ? "border-line shadow-[0_4px_20px_rgb(11_37_98/0.06)]" : "border-transparent",
-      )}
-    >
-      <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" aria-label={`${site.name}, home`} className="rounded-md">
-          <Logo />
+    <header ref={ref} data-tone={dark ? "dark" : "light"} className="site-header sticky top-0 z-40">
+      <Container className="flex h-[72px] items-center justify-between gap-4 xl:gap-6">
+        <Link href="/" aria-label={`${site.name}, home`} className="relative shrink-0 rounded-md">
+          {dark ? (
+            <>
+              <Logo onDark className="opacity-[calc(1-var(--p))]" />
+              <Logo className="absolute inset-0 opacity-[var(--p)]" />
+            </>
+          ) : (
+            <Logo />
+          )}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           <div className="group relative">
             <Link
               href="/services"
@@ -83,19 +104,26 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href="/track" variant="ghost" size="sm">
-            <PackageSearch className="size-4" />
-            Track
+        <div className="hidden shrink-0 items-center gap-1 lg:flex xl:gap-2">
+          {/* Icon only between 1024px and 1280px, where the full row would not fit */}
+          <ButtonLink
+            href="/track"
+            variant="ghost"
+            size="sm"
+            aria-label="Track a shipment"
+            className="px-3 text-[var(--hdr-fg)] hover:bg-current/10 xl:px-4"
+          >
+            <PackageSearch aria-hidden className="size-4" />
+            <span className="hidden xl:inline">Track</span>
           </ButtonLink>
-          <ButtonLink href="/quote" size="sm" className="h-11 px-5">
+          <ButtonLink href="/quote" size="sm" className="h-11 px-4 xl:px-5">
             Get an instant quote
           </ButtonLink>
         </div>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger
-            className="grid size-11 place-items-center rounded-md text-navy-800 hover:bg-navy-50 lg:hidden"
+            className="grid size-11 place-items-center rounded-full text-[var(--hdr-fg)] transition-colors hover:bg-current/10 lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="size-6" />
@@ -146,8 +174,10 @@ export function Header() {
   );
 }
 
+// Labels never wrap; padding and size tighten between 1024px and 1280px so the row always fits.
 const navLink =
-  "relative inline-flex h-10 items-center gap-1 rounded-md px-3 text-[15px] font-medium text-ink/75 transition-colors hover:text-navy-800 after:absolute after:inset-x-3 after:-bottom-[15px] after:h-0.5 after:scale-x-0 after:bg-red-600 after:transition-transform after:duration-200";
-const navActive = "text-navy-800 after:scale-x-100";
+  "relative inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 text-[14px] font-medium xl:px-3 xl:text-[15px] text-[var(--hdr-fg)] opacity-80 transition-opacity hover:opacity-100 after:absolute after:inset-x-2 after:-bottom-[15px] xl:after:inset-x-3 after:h-0.5 after:scale-x-0 after:bg-red-600 after:transition-transform after:duration-200";
+const navActive = "opacity-100 after:scale-x-100";
+const FADE_PX = 96;
 const mobileLink =
   "flex min-h-12 items-center gap-3 rounded-md px-3 text-base font-medium text-navy-800 hover:bg-navy-50";
