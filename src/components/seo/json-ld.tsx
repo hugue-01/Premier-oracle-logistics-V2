@@ -23,7 +23,13 @@ export function OrganizationJsonLd() {
         image: `${site.url}/opengraph-image`,
         telephone: site.phone,
         email: site.email,
-        address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.addressParts.street,
+          addressRegion: site.addressParts.district,
+          addressLocality: site.addressParts.city,
+          addressCountry: site.addressParts.country,
+        },
         areaServed: ["Rwanda", "East Africa"],
         knowsAbout: ["Freight forwarding", "Customs clearing", "Sea freight", "Air freight", "Road freight", "Warehousing"],
         hasOfferCatalog: {
