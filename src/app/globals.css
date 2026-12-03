@@ -20,26 +20,32 @@
   --color-red-700: #b3141f;
   --color-red-50: #fdecee;
 
+  --color-navy-tint: #eff0ff; /* primary-container (Stitch) */
+
   --color-mist: #f8fafc;
-  --color-line: #e2e8f0;
-  --color-ink: #0b1b3f;
-  --color-muted: #55637f;
+  --color-line: #e1e1ee; /* outline-subtle */
+  --color-line-strong: #c5c6d1; /* outline */
+  --color-ink: #191b24; /* body text */
+  --color-muted: #444650; /* secondary text */
   --color-whatsapp: #25d366;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Fonts (Stitch design system): Alata display, Instrument Sans text, Source Code Pro references */
+  --font-display: var(--font-alata), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code), ui-monospace, monospace;
 
-  /* Type scale, ratio 1.25 */
-  --text-display: 3.815rem; /* 61 */
-  --text-h1: 3.052rem; /* 49 */
-  --text-h2: 2.441rem; /* 39 */
-  --text-h3: 1.953rem; /* 31 */
-  --text-h4: 1.563rem; /* 25 */
-  --text-lead: 1.25rem; /* 20 */
+  /* Type scale (Stitch): display 48, headline-lg 36, headline-md 24, title 20 */
+  --text-display: 3.25rem; /* 52 */
+  --text-h1: 3rem; /* 48 */
+  --text-h2: 2.25rem; /* 36 */
+  --text-h3: 1.5rem; /* 24 */
+  --text-h4: 1.25rem; /* 20 */
+  --text-lead: 1.125rem; /* 18 */
   --text-body: 1.0625rem; /* 17 */
-  --text-small: 0.8125rem; /* 13 */
+  --text-small: 0.875rem; /* 14 */
 
-  /* Radius by role */
-  --radius-control: 4px;
+  /* Radius by role (Stitch): 6px controls, 8px panels */
+  --radius-control: 6px;
   --radius-panel: 8px;
 
   --shadow-float: 0 2px 6px rgb(11 37 98 / 0.06), 0 16px 40px rgb(11 37 98 / 0.14);
@@ -47,11 +53,25 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility font-wide {
-  font-stretch: 125%;
+/* Display face for headings, big figures and the wordmark */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
-@utility font-semiwide {
-  font-stretch: 112%;
+/* Titles, labels and buttons in the text face */
+@utility font-title {
+  font-family: var(--font-sans);
+}
+/* Dashed corridor leg (sea legs, upcoming legs). Draws in currentColor, horizontal or vertical. */
+@utility leg-dashed {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 14px);
+  @media (width < 40rem) {
+    background-image: repeating-linear-gradient(180deg, currentColor 0 8px, transparent 8px 14px);
+  }
+}
+@utility leg-dashed-v {
+  background-image: repeating-linear-gradient(180deg, currentColor 0 8px, transparent 8px 14px);
 }
 @utility tnum {
   font-variant-numeric: tabular-nums;
@@ -67,26 +87,28 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.6;
+    line-height: 1.55;
   }
   h1,
   h2,
   h3,
   h4 {
     color: var(--color-navy-800);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    line-height: 1.17;
     text-wrap: balance;
   }
+  /* Alata has a single (regular) weight; its confident shapes carry the hierarchy */
   h1,
-  h2 {
-    font-stretch: 125%;
-    font-weight: 800;
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
-  h3,
   h4 {
-    font-stretch: 112%;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
   }
   p {
     text-wrap: pretty;
@@ -135,6 +157,12 @@
   }
   to {
     height: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
   }
 }
 @keyframes grow-x {

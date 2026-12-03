@@ -14,7 +14,7 @@ export function Metrics() {
         <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
           {METRICS.map((m) => (
             <div key={m.label} className="border-t border-navy-800 pt-5">
-              <dd className="tnum font-wide text-h2 font-extrabold leading-none text-navy-800">{m.value}</dd>
+              <dd className="tnum font-display text-h2 leading-none text-navy-800">{m.value}</dd>
               <dt className="mt-3 font-semibold text-navy-800">{m.label}</dt>
               {m.context && <p className="text-small text-muted">{m.context}</p>}
             </div>

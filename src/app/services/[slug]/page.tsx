@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         aside={
           <div className="rounded-panel bg-navy-800 p-6 text-white sm:p-8">
             <ServiceIcon name={s.icon} className="size-8 text-white" />
-            <p className="font-wide mt-5 text-h4 font-extrabold">{s.short}</p>
+            <p className="font-display mt-5 text-h4">{s.short}</p>
             <ul className="mt-5 space-y-2.5">
               {s.facts.map((f) => (
                 <li key={f} className="flex gap-3 text-[15px] text-white/85">
@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <dl className="grid gap-x-10 sm:grid-cols-2">
               {page.included.map((i) => (
                 <div key={i.title} className="border-t border-navy-800 py-6">
-                  <dt className="font-semiwide text-lead font-bold text-navy-800">{i.title}</dt>
+                  <dt className="font-title text-lead font-bold text-navy-800">{i.title}</dt>
                   <dd className="mt-2 text-muted">{i.body}</dd>
                 </div>
               ))}

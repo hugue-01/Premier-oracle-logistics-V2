@@ -84,9 +84,9 @@ export function CustomsTariff() {
         {groups.map(({ cat, items }) => (
           <section key={cat} id={`cat-${cat}`} aria-labelledby={`cat-${cat}-title`}>
             <div className="mb-5 flex items-baseline gap-4">
-              <span className="font-wide text-h3 font-extrabold leading-none text-red-600">{cat}</span>
+              <span className="font-display text-h3 leading-none text-red-600">{cat}</span>
               <div>
-                <h2 id={`cat-${cat}-title`} className="font-semiwide text-h4 font-bold">
+                <h2 id={`cat-${cat}-title`} className="font-title text-h4 font-bold">
                   {CATEGORIES[cat].title}
                 </h2>
                 <p className="text-[15px] text-muted">{CATEGORIES[cat].plain}</p>

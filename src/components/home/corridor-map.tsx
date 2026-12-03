@@ -38,7 +38,7 @@ const legend = [
   },
   {
     name: "Regional runs",
-    swatch: "bg-[repeating-linear-gradient(90deg,var(--color-navy-600)_0_6px,transparent_6px_10px)]",
+    swatch: "bg-[repeating-linear-gradient(180deg,var(--color-navy-600)_0_6px,transparent_6px_10px)]",
     route: "Goma via Gisenyi, Bujumbura via Akanyaru, Uganda via Cyanika",
     note: "Plus air cargo direct to Kigali International (KGL).",
   },
@@ -46,25 +46,40 @@ const legend = [
 
 export function CorridorMap() {
   return (
-    <Section id="corridors" tone="mist">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+    <Section id="corridors">
+      <Container className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="lg:col-span-5">
           <SectionHeading
-            className="lg:col-span-6"
             title="Two corridors from the coast to Kigali"
             intro="Sea cargo for Rwanda lands at Dar es Salaam or Mombasa, then crosses by road. We pick the corridor that suits your cargo, port and timing."
           />
-          <p className="hidden text-[15px] text-muted sm:block lg:col-span-5 lg:col-start-8">
-            Schematic, not to scale. Border posts are marked with a square.
+          <ul className="mt-8 space-y-4">
+            {legend.map((l) => (
+              <li key={l.name} className="flex gap-4">
+                <span aria-hidden className={`mt-1.5 w-1 shrink-0 self-stretch rounded-full ${l.swatch}`} />
+                <div>
+                  <p className="font-semibold text-navy-800">{l.name}</p>
+                  <p className="mt-0.5 text-[15px] text-ink">{l.route}</p>
+                  <p className="tnum mt-0.5 text-small text-muted">{l.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[15px] text-muted">
+            See road prices on each corridor in{" "}
+            <Link href="/rates#road" className="font-semibold text-navy-800 underline decoration-navy-200 underline-offset-4 hover:decoration-navy-800">
+              rates and tariffs
+            </Link>
+            .
           </p>
         </div>
 
-        <figure className="mt-10 overflow-hidden rounded-panel border border-line bg-white">
+        <figure className="hidden overflow-hidden rounded-panel border border-line bg-white sm:block lg:col-span-7">
           <svg
             viewBox="0 0 900 440"
             role="img"
             aria-labelledby="corridor-map-title"
-            className="hidden w-full sm:block"
+            className="w-full"
           >
             <title id="corridor-map-title">
               Schematic map: the Central Corridor runs from Dar es Salaam through Isaka and the Rusumo border to Kigali.
@@ -111,7 +126,7 @@ export function CorridorMap() {
             {/* Kigali */}
             <circle cx="300" cy="220" r="20" fill="var(--color-red-600)" opacity="0.15" />
             <circle cx="300" cy="220" r="11" fill="var(--color-red-600)" stroke="white" strokeWidth="3" />
-            <text x="324" y="214" fontSize="22" fontWeight="800" fill="var(--color-navy-800)" style={{ fontStretch: "125%" }}>
+            <text x="324" y="214" fontSize="24" fill="var(--color-navy-800)" style={{ fontFamily: "var(--font-display)" }}>
               Kigali
             </text>
             <text x="324" y="236" fontSize="13" fill="var(--color-muted)">
@@ -122,28 +137,10 @@ export function CorridorMap() {
               Sea cargo from Asia, the Gulf, India and Europe
             </text>
           </svg>
-
-          <figcaption className="grid divide-y divide-line border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:border-t">
-            {legend.map((l) => (
-              <div key={l.name} className="p-6">
-                <p className="flex items-center gap-3 font-semibold text-navy-800">
-                  <span aria-hidden className={`h-1.5 w-8 rounded-full ${l.swatch}`} />
-                  {l.name}
-                </p>
-                <p className="mt-2 text-[15px] text-ink">{l.route}</p>
-                <p className="tnum mt-1 text-small text-muted">{l.note}</p>
-              </div>
-            ))}
+          <figcaption className="border-t border-line px-5 py-3 text-small text-muted">
+            Schematic, not to scale. Border posts are marked with a square.
           </figcaption>
         </figure>
-
-        <p className="mt-6 text-[15px] text-muted">
-          See road prices on each corridor in{" "}
-          <Link href="/rates#road" className="font-semibold text-navy-800 underline decoration-navy-200 underline-offset-4 hover:decoration-navy-800">
-            rates and tariffs
-          </Link>
-          .
-        </p>
       </Container>
     </Section>
   );

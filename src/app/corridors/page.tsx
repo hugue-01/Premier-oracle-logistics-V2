@@ -38,6 +38,7 @@ export default function CorridorsPage() {
   return (
     <>
       <PageHeader
+        band
         title="How cargo reaches Rwanda"
         intro="Rwanda has no coastline, so almost every import lands at an East African port and finishes the journey by road, or flies straight into Kigali. Here are the routes we use."
         actions={
@@ -49,7 +50,7 @@ export default function CorridorsPage() {
 
       <CorridorMap />
 
-      <Section>
+      <Section tone="mist">
         <Container>
           <Split
             aside={
@@ -89,7 +90,7 @@ export default function CorridorsPage() {
         </Container>
       </Section>
 
-      <Section tone="mist">
+      <Section>
         <Container>
           <Split aside={<SectionHeading title="Border posts" intro="Where trucks cross into and out of Rwanda." />}>
             <ul className="border-t border-navy-800">
@@ -107,7 +108,7 @@ export default function CorridorsPage() {
         </Container>
       </Section>
 
-      <Section>
+      <Section tone="mist">
         <Container>
           <Split
             aside={

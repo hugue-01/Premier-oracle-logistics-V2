@@ -11,11 +11,15 @@ import { whatsappLink } from "@/lib/site";
 import { Honeypot } from "./honeypot";
 import { Turnstile } from "./turnstile";
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+/** A numbered form step in a white panel (Stitch layout). */
+function Group({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <fieldset className="grid gap-6 border-t border-navy-800 pt-6 sm:grid-cols-2">
-      <legend className="font-semiwide float-left mb-2 w-full text-h4 font-bold text-navy-800 sm:col-span-2">{title}</legend>
-      {children}
+    <fieldset className="rounded-panel border border-line bg-white p-6 sm:p-7">
+      <legend className="sr-only">{title}</legend>
+      <p aria-hidden className="mb-5 font-display text-h3 text-navy-800">
+        <span className="tnum text-red-600">{n}.</span> {title}
+      </p>
+      <div className="grid gap-6 sm:grid-cols-2">{children}</div>
     </fieldset>
   );
 }
@@ -42,10 +46,10 @@ export function BookingForm({ today }: { today: string }) {
   }
 
   return (
-    <form key={state.status === "error" ? JSON.stringify(v) : "idle"} action={action} noValidate className="space-y-12">
+    <form key={state.status === "error" ? JSON.stringify(v) : "idle"} action={action} noValidate className="space-y-6">
       <Honeypot />
 
-      <Group title="Shipment">
+      <Group n={1} title="Shipment">
         <Field label="Service" className="sm:col-span-2" error={err.service}>
           {({ id, describedBy, invalid }) => (
             <Select id={id} name="service" defaultValue={v.service ?? BOOKING_SERVICES[0]} aria-describedby={describedBy} aria-invalid={invalid}>
@@ -81,7 +85,7 @@ export function BookingForm({ today }: { today: string }) {
         </Field>
       </Group>
 
-      <Group title="Cargo">
+      <Group n={2} title="Cargo">
         <Field label="Load" className="sm:col-span-2" error={err.load}>
           {({ id, describedBy, invalid }) => (
             <Select id={id} name="load" defaultValue={v.load ?? "Not sure yet"} aria-describedby={describedBy} aria-invalid={invalid}>
@@ -118,7 +122,7 @@ export function BookingForm({ today }: { today: string }) {
         </Field>
       </Group>
 
-      <Group title="Your details">
+      <Group n={3} title="Your details">
         <Field label="Full name" error={err.name}>
           {({ id, describedBy, invalid }) => (
             <Input id={id} name="name" defaultValue={v.name} autoComplete="name" required aria-describedby={describedBy} aria-invalid={invalid} />

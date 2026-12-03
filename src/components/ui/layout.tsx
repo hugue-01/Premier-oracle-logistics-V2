@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-[1376px] px-5 sm:px-8 lg:px-12", className)} {...props} />;
 }
 
 type Tone = "white" | "mist" | "navy";
@@ -13,7 +13,7 @@ const tones: Record<Tone, string> = {
 };
 
 export function Section({ tone = "white", className, ...props }: ComponentProps<"section"> & { tone?: Tone }) {
-  return <section className={cn("py-16 lg:py-24", tones[tone], className)} {...props} />;
+  return <section className={cn("py-12 lg:py-20", tones[tone], className)} {...props} />;
 }
 
 /**
@@ -35,7 +35,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-[34rem]", className)}>
-      <H className={cn(H === "h1" ? "text-[2.5rem] sm:text-h1" : "text-[2rem] sm:text-h2")}>{title}</H>
+      <H className={cn(H === "h1" ? "text-[2rem] sm:text-h1" : "text-[1.75rem] sm:text-h2")}>{title}</H>
       {intro && (
         <p className={cn("mt-4 text-lead leading-relaxed", onDark ? "text-white/75" : "text-muted")}>{intro}</p>
       )}

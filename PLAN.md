@@ -153,6 +153,18 @@ Door-to-door (from the badge) = a feature inside Ground Transport and Freight Fo
 - form with a subject dropdown (Quote / Tracking / Customs question / Partnership / Other), 500-char counter, Turnstile
 - map + "Get directions"
 
+## 6a. Current design system (rev. 4, Google Stitch redesign, 2026-12-03)
+
+This replaces the typography and layout notes in §6 below; the palette is unchanged.
+
+- **Fonts:** Alata for headings (one regular weight), Instrument Sans for text, Source Code Pro for tracking and reference numbers. Tokens live in `src/app/globals.css`; utilities are `font-display`, `font-title` and `font-mono`.
+- **Scale:** display 52, h1 48, h2 36, h3 24, h4 20, body 17, small 14 (mobile h1 32, h2 28).
+- **Colours:** palette as before, plus body text `#191B24`, secondary text `#444650`, borders `#E1E1EE` / `#C5C6D1`, tint `#EFF0FF`.
+- **Shape:** 6px controls, 8px panels.
+- **Layout:** inner pages open with a navy header band (`PageHeader band`); content uses white bordered panels on the light grey background; form steps are numbered panels. On the home page: a two-column hero with a photo, three-column service rows, cargo tiles beside a photo, and a boxed FAQ.
+- **Corridor line (redesigned):** icon station nodes, dashed sea legs and solid road legs, duration pills on the line at large sizes, a filled destination node, and a progress mode with checks, a ringed current stop and dashed upcoming legs.
+- **Photos:** real, openly licensed photos credited on the image; sources and licences are listed in `src/data/photos.ts`.
+
 ## 6. Design direction (rev. 3, frontend-design skill review)
 
 **Subject:** a Kigali freight forwarder and customs agent. **Audience:** importers, traders, NGOs and

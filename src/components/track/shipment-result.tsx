@@ -1,4 +1,17 @@
-import { Plane, Ship, Truck, SearchX } from "lucide-react";
+import {
+  Anchor,
+  ClipboardCheck,
+  FileCheck2,
+  House,
+  Milestone as BorderIcon,
+  Plane,
+  PlaneLanding,
+  PlaneTakeoff,
+  SearchX,
+  Ship,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
 import { CorridorLine } from "@/components/corridor-line";
 import { Badge } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
@@ -6,6 +19,20 @@ import type { Shipment } from "@/lib/tracking/types";
 import { whatsappLink } from "@/lib/site";
 
 const modeIcon = { sea: Ship, air: Plane, road: Truck };
+
+/** Icon per milestone key; the departure icon follows the transport mode. */
+function milestoneIcon(key: string, mode: Shipment["mode"]): LucideIcon {
+  const icons: Record<string, LucideIcon> = {
+    booked: ClipboardCheck,
+    departed: mode === "air" ? PlaneTakeoff : mode === "road" ? Truck : Ship,
+    port: Anchor,
+    arrived: PlaneLanding,
+    border: BorderIcon,
+    customs: FileCheck2,
+    delivered: House,
+  };
+  return icons[key] ?? Truck;
+}
 const modeLabel = { sea: "Sea freight", air: "Air freight", road: "Road freight" };
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Kigali" });
@@ -29,7 +56,7 @@ export function ShipmentResult({ s }: { s: Shipment }) {
       <header className="flex flex-col gap-6 border-b-2 border-navy-800 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
         <div>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-muted">
-            <span className="tnum font-semibold text-navy-800">{s.id}</span>
+            <span className="rounded-control bg-navy-tint px-2 py-0.5 font-mono text-[14px] text-navy-800">{s.id}</span>
             <span className="inline-flex items-center gap-1.5">
               <Icon aria-hidden className="size-4 text-navy-700" />
               {modeLabel[s.mode]}
@@ -56,6 +83,8 @@ export function ShipmentResult({ s }: { s: Shipment }) {
           label={`Progress of shipment ${s.id}`}
           current={s.current}
           stations={s.milestones.map((m) => ({
+            icon: milestoneIcon(m.key, s.mode),
+            legMode: s.mode === "sea" && m.key === "departed" ? ("sea" as const) : ("road" as const),
             name: m.name,
             detail: m.at ? `${m.expected ? "Expected " : ""}${d(m.at)}${m.location ? `, ${m.location}` : ""}` : m.location,
           }))}
@@ -71,7 +100,7 @@ export function ShipmentResult({ s }: { s: Shipment }) {
           {s.billOfLading && (
             <div>
               <dt className="text-small text-muted">{s.mode === "air" ? "Air waybill" : "Bill of lading"}</dt>
-              <dd className="tnum font-semibold text-navy-800">{s.billOfLading}</dd>
+              <dd className="font-mono text-[15px] text-navy-800">{s.billOfLading}</dd>
             </div>
           )}
           <div className="pt-2">
@@ -113,7 +142,7 @@ export function NotFound({ id }: { id: string }) {
       <SearchX aria-hidden className="mt-0.5 size-6 shrink-0 text-navy-700" />
       <div>
         <p className="font-semibold text-navy-800">
-          No shipment found for <span className="tnum">{id}</span>
+          No shipment found for <span className="font-mono">{id}</span>
         </p>
         <p className="mt-1 max-w-[60ch] text-muted">
           Check the number on your booking confirmation. It starts with PO, or use your bill of lading or air waybill
