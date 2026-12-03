@@ -27,7 +27,7 @@ const origins = Object.values(
 );
 
 const borders = [
-  { name: "Rusumo", neighbour: "Tanzania", role: "Central Corridor from Dar es Salaam. One-stop border post." },
+  { name: "Rusumo", neighbour: "Tanzania", role: "Central Corridor from Dar es Salaam." },
   { name: "Gatuna (Katuna)", neighbour: "Uganda", role: "Northern Corridor from Mombasa via Kampala." },
   { name: "Cyanika", neighbour: "Uganda", role: "North-west route via Kisoro." },
   { name: "Gisenyi (Rubavu)", neighbour: "DR Congo", role: "Cross-border trade with Goma." },
@@ -38,9 +38,8 @@ export default function CorridorsPage() {
   return (
     <>
       <PageHeader
-        band
         title="How cargo reaches Rwanda"
-        intro="Rwanda has no coastline, so almost every import lands at an East African port and finishes the journey by road, or flies straight into Kigali. Here are the routes we use."
+        intro="Landed at an East African port and trucked in, or flown straight to Kigali."
         actions={
           <ButtonLink href="/quote" size="lg">
             Price a route
@@ -50,13 +49,13 @@ export default function CorridorsPage() {
 
       <CorridorMap />
 
-      <Section tone="mist">
+      <Section>
         <Container>
           <Split
             aside={
               <SectionHeading
                 title="Where your cargo starts"
-                intro="Ports of loading with published sea rates. Other origins are quoted on request."
+                intro="Ports with published sea rates. Others on request."
               />
             }
           >
@@ -90,7 +89,7 @@ export default function CorridorsPage() {
         </Container>
       </Section>
 
-      <Section>
+      <Section tone="mist">
         <Container>
           <Split aside={<SectionHeading title="Border posts" intro="Where trucks cross into and out of Rwanda." />}>
             <ul className="border-t border-navy-800">
@@ -108,13 +107,13 @@ export default function CorridorsPage() {
         </Container>
       </Section>
 
-      <Section tone="mist">
+      <Section>
         <Container>
           <Split
             aside={
               <SectionHeading
                 title="By air to Kigali"
-                intro="Air cargo lands at Kigali International (KGL), with no road leg. Best for urgent, valuable or light goods."
+                intro="Straight into KGL. Best for urgent, valuable or light goods."
               />
             }
           >

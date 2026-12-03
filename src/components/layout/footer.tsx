@@ -33,7 +33,7 @@ export function Footer() {
             Freight forwarding, air and sea cargo, trucking, warehousing and customs clearing, run from Kigali.
           </p>
           {/* Brand lockup from the badge: the only place the split-colour tagline appears. */}
-          <p className="font-display mt-6 text-[19px] italic leading-tight">
+          <p className="font-wide mt-6 text-[19px] font-extrabold italic leading-tight">
             Your Cargo… <span className="text-red-400">Our Priority!</span>
           </p>
         </div>
@@ -102,7 +102,7 @@ export function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-title mb-4 text-[15px] font-bold tracking-normal text-white">{title}</h2>
+      <h2 className="font-semiwide mb-4 text-[15px] font-bold tracking-normal text-white">{title}</h2>
       <ul className="space-y-2.5">{children}</ul>
     </div>
   );

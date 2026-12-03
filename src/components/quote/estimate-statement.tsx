@@ -63,7 +63,7 @@ export function EstimateStatement({
     <section
       id="estimate"
       aria-labelledby="estimate-title"
-      className="rounded-panel border-2 border-navy-800 bg-white print:border-0"
+      className="rounded-panel border border-line bg-white print:border-0"
     >
       <div className="border-b-2 border-navy-800 px-6 pb-4 pt-6">
         <h2 id="estimate-title" className="text-h4">
@@ -104,7 +104,7 @@ export function EstimateStatement({
             <div className="mt-5 border-t border-navy-800 pt-5" aria-live="polite">
               <div className="flex items-end justify-between gap-4">
                 <p className="text-[15px] font-semibold text-navy-800">Estimated total</p>
-                <p className="tnum font-display text-h4 leading-none text-navy-800">
+                <p className="tnum font-wide text-h4 font-extrabold leading-none text-navy-800">
                   {money(e.totalRwf, "RWF")}
                 </p>
               </div>

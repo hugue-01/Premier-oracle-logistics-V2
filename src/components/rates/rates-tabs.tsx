@@ -28,13 +28,13 @@ export function RatesTabs({ tabs }: { tabs: RatesTab[] }) {
     <Tabs.Root value={value} onValueChange={change}>
       <Tabs.List
         aria-label="Rate tables"
-        className="-mx-5 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
+        className="-mx-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
       >
         {tabs.map((t) => (
           <Tabs.Trigger
             key={t.id}
             value={t.id}
-            className="font-title relative h-12 shrink-0 px-4 text-[15px] font-semibold text-muted transition-colors hover:text-navy-800 data-[state=active]:text-navy-800 after:absolute after:inset-x-4 after:bottom-[-1px] after:h-0.5 after:bg-red-600 after:opacity-0 data-[state=active]:after:opacity-100"
+            className="font-semiwide relative h-12 shrink-0 px-4 text-[15px] font-semibold text-muted transition-colors hover:text-navy-800 data-[state=active]:text-navy-800 after:absolute after:inset-x-4 after:bottom-[-1px] after:h-0.5 after:bg-red-600 after:opacity-0 data-[state=active]:after:opacity-100"
           >
             {t.label}
           </Tabs.Trigger>

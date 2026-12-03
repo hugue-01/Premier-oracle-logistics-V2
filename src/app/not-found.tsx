@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <Container className="py-20 lg:py-28">
       <p className="tnum text-[15px] font-semibold text-red-700">Error 404</p>
-      <h1 className="mt-3 max-w-2xl text-[2rem] sm:text-h1">This page isn&apos;t on our route</h1>
+      <h1 className="mt-3 max-w-2xl text-[2.5rem] sm:text-h1">This page isn&apos;t on our route</h1>
       <p className="mt-5 max-w-[38rem] text-lead text-muted">
         The link may be old or mistyped. Here are the places most people are heading:
       </p>

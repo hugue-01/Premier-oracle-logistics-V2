@@ -8,7 +8,7 @@ export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNo
   return (
     <Container className="py-12 lg:py-16">
       <article className="mx-auto max-w-[44rem]">
-        <h1 className="text-[2rem] sm:text-h1">{doc.title}</h1>
+        <h1 className="text-[2.5rem] sm:text-h1">{doc.title}</h1>
         <p className="mt-3 text-[15px] text-muted">Last updated {formatDate(LEGAL_UPDATED)}</p>
         {!LEGAL_REVIEWED && (
           <p role="note" className="mt-6 flex gap-3 border-l-2 border-red-600 bg-mist px-4 py-3 text-[15px] text-ink">

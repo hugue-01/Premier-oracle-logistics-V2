@@ -126,15 +126,12 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
 
   return (
     <>
-      <div className="bg-mist py-10 lg:py-14">
-      <Container className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="space-y-6 lg:col-span-7">
-          <StepPanel n={1} title="How do you want to ship?">
-            <Segmented name="mode" legend="How do you want to ship?" hideLegend value={mode} options={MODES} onChange={setMode} />
-          </StepPanel>
+      <Container className="grid gap-10 pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-24">
+        <div className="space-y-10 lg:col-span-7">
+          <Segmented name="mode" legend="How do you want to ship?" value={mode} options={MODES} onChange={setMode} />
 
           {mode === "sea-fcl" && (
-            <Fieldset n={2} title="Route and containers">
+            <Fieldset title="Route and containers">
               <Field label="Route" className="sm:col-span-2">
                 {({ id }) => (
                   <Select id={id} value={fclLane} onChange={(e) => setFclLane(e.target.value)}>
@@ -155,7 +152,7 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
           )}
 
           {mode === "sea-lcl" && (
-            <Fieldset n={2} title="Route and cargo size">
+            <Fieldset title="Route and cargo size">
               <Field label="Route" className="sm:col-span-2">
                 {({ id }) => (
                   <Select id={id} value={lclLane} onChange={(e) => setLclLane(e.target.value)}>
@@ -178,7 +175,7 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
           )}
 
           {mode === "air" && (
-            <Fieldset n={2} title="Route and cargo size">
+            <Fieldset title="Route and cargo size">
               <Field label="From" className="sm:col-span-2">
                 {({ id }) => (
                   <Select id={id} value={airLane} onChange={(e) => setAirLane(e.target.value)}>
@@ -198,7 +195,7 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
           )}
 
           {mode === "road" && (
-            <Fieldset n={2} title="Route and load">
+            <Fieldset title="Route and load">
               <Field label="Route" className="sm:col-span-2">
                 {({ id }) => (
                   <Select id={id} value={roadLane} onChange={(e) => setRoadLane(e.target.value)}>
@@ -230,29 +227,19 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
             </Fieldset>
           )}
 
-          {isFreight && !clearCustoms && (
-            <StepPanel n={3} title="Customs clearing">
+          {isFreight && (
+            <div className="border-t border-line pt-8">
               <Check
                 checked={clearCustoms}
                 onChange={setClearCustoms}
                 label="Clear the goods through Rwandan customs"
                 hint="Adds our clearing fees from the RWAFFA 2026 tariff."
               />
-            </StepPanel>
+            </div>
           )}
 
           {withCustoms && (
-            <Fieldset n={isFreight ? 3 : 2} title="Customs clearing">
-              {isFreight && (
-                <div className="sm:col-span-2">
-                  <Check
-                    checked={clearCustoms}
-                    onChange={setClearCustoms}
-                    label="Clear the goods through Rwandan customs"
-                    hint="Adds our clearing fees from the RWAFFA 2026 tariff."
-                  />
-                </div>
-              )}
+            <Fieldset title="Customs clearing">
               {!isFreight && (
                 <Segmented
                   className="sm:col-span-2"
@@ -360,7 +347,6 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
           </div>
         </div>
       </Container>
-      </div>
 
       {/* Phone: keep the total in view while editing */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 py-3 shadow-float backdrop-blur lg:hidden print:hidden">
@@ -373,17 +359,17 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
         </a>
       </div>
 
-      <section id="request" aria-labelledby="request-title" className="py-12 lg:py-20">
+      <section id="request" aria-labelledby="request-title" className="bg-mist py-16 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h2 id="request-title" className="text-[1.75rem] sm:text-h2">
+            <h2 id="request-title" className="text-[2rem] sm:text-h2">
               Get a confirmed price
             </h2>
             <p className="mt-4 max-w-[34rem] text-lead leading-relaxed text-muted">
               Send us your details and we&apos;ll confirm space and price with the carrier. No account needed.
             </p>
           </div>
-          <div className="rounded-panel border border-line bg-white p-6 sm:p-8 lg:col-span-7">
+          <div className="lg:col-span-7">
             <RequestForm summary={summary} />
           </div>
         </Container>
@@ -392,26 +378,11 @@ export function QuoteBuilder({ initialMode, initialLane }: { initialMode: QuoteM
   );
 }
 
-/** A numbered step in a white panel (Stitch layout). */
-function StepPanel({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Fieldset({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-panel border border-line bg-white p-6 sm:p-7">
-      <h2 className="mb-5 text-h3">
-        <span className="tnum text-red-600">{n}.</span> {title}
-      </h2>
+    <fieldset className="grid gap-6 sm:grid-cols-2">
+      <legend className="font-semiwide mb-6 text-h4 font-bold text-navy-800">{title}</legend>
       {children}
-    </section>
-  );
-}
-
-function Fieldset({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
-  return (
-    <fieldset className="rounded-panel border border-line bg-white p-6 sm:p-7">
-      <legend className="sr-only">{title}</legend>
-      <p aria-hidden className="mb-5 font-display text-h3 text-navy-800">
-        <span className="tnum text-red-600">{n}.</span> {title}
-      </p>
-      <div className="grid gap-6 sm:grid-cols-2">{children}</div>
     </fieldset>
   );
 }
