@@ -12,7 +12,8 @@ export const site = {
   phoneHref: "tel:+250700000000", // PLACEHOLDER
   whatsapp: "250700000000", // PLACEHOLDER (digits only, for wa.me)
   email: "info@premieroracle.rw", // PLACEHOLDER
-  address: "Kigali, Rwanda", // PLACEHOLDER street address
+  address: "Magerwa, Gikondo, Kicukiro, Kigali, Rwanda", // Confirmed by the client (2026-12-04)
+  addressParts: { street: "Magerwa, Gikondo", district: "Kicukiro", city: "Kigali", country: "RW" },
   hours: "Mon–Fri 08:00–18:00, Sat 09:00–13:00", // PLACEHOLDER
   socials: {
     linkedin: "#",
