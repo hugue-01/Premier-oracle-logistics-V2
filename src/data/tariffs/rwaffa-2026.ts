@@ -28,18 +28,21 @@ export type TariffItem = {
   note?: string;
 };
 
-export const CATEGORIES: Record<CategoryId, { title: string; plain: string }> = {
+/** `title` is the brochure heading; `short` and `plain` are website wording. */
+export const CATEGORIES: Record<CategoryId, { title: string; short: string; plain: string }> = {
   A: {
     title: "Basic necessities, all food products and fertilizers",
+    short: "Food and basics",
     plain: "Food, construction staples, fertilizers, public transport vehicles, small air cargo and related services",
   },
   B: {
     title: "High risk goods",
+    short: "General cargo",
     plain: "General cargo: imports, exports, transit, vehicles and special cargo",
   },
-  C: { title: "Import entry", plain: "Groupage, bulk and simplified declarations" },
-  D: { title: "Petroleum products", plain: "Fuel warehousing and consumption declarations" },
-  E: { title: "Motorcycles", plain: "Motorcycle declarations, in containers or loose" },
+  C: { title: "Import entry", short: "Groupage and bulk", plain: "Groupage, bulk and simplified declarations" },
+  D: { title: "Petroleum products", short: "Petroleum", plain: "Fuel warehousing and consumption declarations" },
+  E: { title: "Motorcycles", short: "Motorcycles", plain: "Motorcycle declarations, in containers or loose" },
 };
 
 export const TARIFF_ITEMS: TariffItem[] = [

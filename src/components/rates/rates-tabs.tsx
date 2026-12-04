@@ -1,18 +1,24 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 
 export type RatesTab = { id: string; label: string; content: ReactNode };
 
-/** Tabs synced with the URL hash, so /rates#air opens the air tab and links can be shared. */
-export function RatesTabs({ tabs }: { tabs: RatesTab[] }) {
+/**
+ * Pill switch synced with the URL hash, so /rates#air opens the air table and scrolls to it,
+ * and a picked tab can be shared as a link.
+ */
+export function RatesTabs({ tabs, label }: { tabs: RatesTab[]; label: string }) {
   const [value, setValue] = useState(tabs[0].id);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash.slice(1);
-      if (tabs.some((t) => t.id === hash)) setValue(hash);
+      if (!tabs.some((t) => t.id === hash)) return;
+      setValue(hash);
+      root.current?.scrollIntoView({ block: "start" });
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -25,23 +31,23 @@ export function RatesTabs({ tabs }: { tabs: RatesTab[] }) {
   };
 
   return (
-    <Tabs.Root value={value} onValueChange={change}>
+    <Tabs.Root ref={root} value={value} onValueChange={change} className="scroll-mt-28">
       <Tabs.List
-        aria-label="Rate tables"
-        className="-mx-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
+        aria-label={label}
+        className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-navy-50 p-1 [scrollbar-width:none]"
       >
         {tabs.map((t) => (
           <Tabs.Trigger
             key={t.id}
             value={t.id}
-            className="font-semiwide relative h-12 shrink-0 px-4 text-[15px] font-semibold text-muted transition-colors hover:text-navy-800 data-[state=active]:text-navy-800 after:absolute after:inset-x-4 after:bottom-[-1px] after:h-0.5 after:bg-red-600 after:opacity-0 data-[state=active]:after:opacity-100"
+            className="h-10 shrink-0 rounded-full px-4 text-[15px] font-semibold text-navy-800 transition-colors hover:bg-white data-[state=active]:bg-navy-800 data-[state=active]:text-white"
           >
             {t.label}
           </Tabs.Trigger>
         ))}
       </Tabs.List>
       {tabs.map((t) => (
-        <Tabs.Content key={t.id} value={t.id} className="pt-10 focus-visible:outline-none">
+        <Tabs.Content key={t.id} value={t.id} className="pt-6 focus-visible:outline-none">
           {t.content}
         </Tabs.Content>
       ))}
