@@ -16,100 +16,128 @@ export const metadata: Metadata = {
     "Published customs clearing fees from the RWAFFA 2026 tariff, plus indicative sea, air and road freight rates to Kigali.",
 };
 
-function Fact({ term, children }: { term: string; children: React.ReactNode }) {
+function PartHeading({ id, title, note }: { id: string; title: string; note: React.ReactNode }) {
   return (
-    <div className="border-t border-line pt-4">
-      <dt className="text-small text-muted">{term}</dt>
-      <dd className="mt-1 font-semibold text-navy-800">{children}</dd>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b-2 border-navy-800 pb-4">
+      <h2 id={id} className="text-[2rem] sm:text-h2">
+        {title}
+      </h2>
+      <p className="max-w-[44ch] text-[15px] text-muted">{note}</p>
     </div>
   );
 }
 
+function JumpLink({ href, title, note }: { href: string; title: string; note: string }) {
+  return (
+    <a
+      href={href}
+      className="flex min-w-[16rem] flex-col gap-0.5 rounded-panel border border-line px-5 py-4 transition-colors hover:border-navy-800"
+    >
+      <span className="font-semibold text-navy-800">{title}</span>
+      <span className="text-[15px] text-muted">{note}</span>
+    </a>
+  );
+}
+
 function FreightIntro({ children }: { children: React.ReactNode }) {
-  return <p className="mb-8 max-w-[62ch] text-muted">{children}</p>;
+  return <p className="mb-6 max-w-[62ch] text-muted">{children}</p>;
 }
 
 export default function RatesPage() {
   return (
     <>
-      <Section className="pb-10 lg:pb-12">
+      <Section className="pb-0 lg:pb-0">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h1 className="text-[2.5rem] sm:text-h1">Rates and customs fees</h1>
-              <p className="mt-5 max-w-[34rem] text-lead leading-relaxed text-muted">
-                Clearing fees are the official RWAFFA tariff. Freight rates are a guide, confirmed when we book.
-              </p>
-            </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-5">
-              <Fact term="Customs tariff">RWAFFA 2026</Fact>
-              <Fact term="Valid until">{formatDate(TARIFF_META.validUntil)}</Fact>
-              <Fact term="VAT on clearing fees">18%</Fact>
-              <Fact term="Freight rates updated">{formatDate(FREIGHT_META.updated)}</Fact>
-            </dl>
+          <h1 className="text-[2.5rem] sm:text-h1">Rates and customs fees</h1>
+          <p className="mt-5 max-w-[36rem] text-lead leading-relaxed text-muted">
+            Two kinds of price, kept apart: official clearing fees, and freight rates as a guide.
+          </p>
+          <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-3">
+            <JumpLink href="#customs" title="Customs clearing fees" note="Official RWAFFA 2026 tariff" />
+            <JumpLink href="#freight" title="Freight rates" note="Sea, air and road, indicative" />
+          </nav>
+        </Container>
+      </Section>
+
+      <Section id="customs" aria-labelledby="customs-title" className="scroll-mt-20 pb-0 lg:pb-0">
+        <Container>
+          <PartHeading
+            id="customs-title"
+            title="Customs clearing"
+            note={`Official RWAFFA tariff, valid until ${formatDate(TARIFF_META.validUntil)}. Minimum fees, plus 18% VAT.`}
+          />
+          <div className="mt-8">
+            <CustomsTariff />
           </div>
         </Container>
       </Section>
 
-      <Section className="pt-0 lg:pt-0">
+      <Section id="freight" aria-labelledby="freight-title" className="scroll-mt-20">
         <Container>
-          <RatesTabs
-            tabs={[
-              { id: "customs", label: "Customs clearing", content: <CustomsTariff /> },
-              {
-                id: "sea-fcl",
-                label: "Sea, full container",
-                content: (
-                  <>
-                    <FreightIntro>
-                      Port to port, per container. Add trucking to Kigali in the estimator.
-                    </FreightIntro>
-                    <SeaFclTable />
-                    <FreightFootnote />
-                  </>
-                ),
-              },
-              {
-                id: "sea-lcl",
-                label: "Sea, shared container",
-                content: (
-                  <>
-                    <FreightIntro>
-                      Shared space, charged on volume or weight, whichever is greater (1 tonne = 1 CBM).
-                    </FreightIntro>
-                    <SeaLclTable />
-                    <FreightFootnote />
-                  </>
-                ),
-              },
-              {
-                id: "air",
-                label: "Air",
-                content: (
-                  <>
-                    <FreightIntro>
-                      Airport to Kigali, on actual or volume weight, whichever is greater (1 CBM = 167 kg).
-                    </FreightIntro>
-                    <AirTable />
-                    <FreightFootnote />
-                  </>
-                ),
-              },
-              {
-                id: "road",
-                label: "Road",
-                content: (
-                  <>
-                    <FreightIntro>
-                      Full trucks or shared space, on both corridors and across the region.
-                    </FreightIntro>
-                    <RoadTable />
-                    <FreightFootnote />
-                  </>
-                ),
-              },
-            ]}
+          <PartHeading
+            id="freight-title"
+            title="Freight rates"
+            note={`Indicative, in USD, confirmed when we book. Updated ${formatDate(FREIGHT_META.updated)}.`}
           />
+          <div className="mt-8">
+            <RatesTabs
+              label="Freight rate tables"
+              tabs={[
+                {
+                  id: "sea-fcl",
+                  label: "Sea, full container",
+                  content: (
+                    <>
+                      <FreightIntro>
+                        Port to port, per container. Add trucking to Kigali in the estimator.
+                      </FreightIntro>
+                      <SeaFclTable />
+                      <FreightFootnote />
+                    </>
+                  ),
+                },
+                {
+                  id: "sea-lcl",
+                  label: "Sea, shared container",
+                  content: (
+                    <>
+                      <FreightIntro>
+                        Shared space, charged on volume or weight, whichever is greater (1 tonne = 1 CBM).
+                      </FreightIntro>
+                      <SeaLclTable />
+                      <FreightFootnote />
+                    </>
+                  ),
+                },
+                {
+                  id: "air",
+                  label: "Air",
+                  content: (
+                    <>
+                      <FreightIntro>
+                        Airport to Kigali, on actual or volume weight, whichever is greater (1 CBM = 167 kg).
+                      </FreightIntro>
+                      <AirTable />
+                      <FreightFootnote />
+                    </>
+                  ),
+                },
+                {
+                  id: "road",
+                  label: "Road",
+                  content: (
+                    <>
+                      <FreightIntro>
+                        Full trucks or shared space, on both corridors and across the region.
+                      </FreightIntro>
+                      <RoadTable />
+                      <FreightFootnote />
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </div>
         </Container>
       </Section>
 
