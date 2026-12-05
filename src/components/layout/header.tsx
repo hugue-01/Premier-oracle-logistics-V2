@@ -7,8 +7,9 @@ import { PackageSearch } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/layout";
 import { MobileMenu } from "@/components/layout/mobile-menu";
-import { WhatsAppGlyph } from "@/components/ui/whatsapp-glyph";
-import { mainNav, site, whatsappLink } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/button";
+import { startNewPrice } from "@/lib/new-price";
+import { NAVY_HERO_PATHS, mainNav, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 export function Header() {
@@ -41,7 +42,7 @@ export function Header() {
 
   // At the top of the page the bar has no surface and takes the colour of the section under it
   // (the navy hero on the home page, white elsewhere). See .site-header in globals.css.
-  const dark = pathname === "/";
+  const dark = NAVY_HERO_PATHS.includes(pathname);
 
   return (
     <header ref={ref} data-tone={dark ? "dark" : "light"} className="site-header sticky top-0 z-40">
@@ -75,10 +76,9 @@ export function Header() {
             <PackageSearch aria-hidden className="size-5" />
             Track
           </Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={actionLink}>
-            <WhatsAppGlyph className="size-5" />
-            WhatsApp
-          </a>
+          <ButtonLink href="/quote" onClick={(e) => startNewPrice(e, pathname)}>
+            Get a quote
+          </ButtonLink>
         </div>
 
         <MobileMenu />

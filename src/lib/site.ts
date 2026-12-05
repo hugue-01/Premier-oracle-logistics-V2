@@ -64,6 +64,9 @@ export const services = [
 
 export type ServiceSlug = (typeof services)[number]["slug"];
 
+/** Pages that open on navy: the header starts white on them. */
+export const NAVY_HERO_PATHS = ["/", "/services", "/rates", "/corridors", "/contact"];
+
 export const mainNav = [
   { href: "/services", label: "Services" },
   { href: "/rates", label: "Rates" },

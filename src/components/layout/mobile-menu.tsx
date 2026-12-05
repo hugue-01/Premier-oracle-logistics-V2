@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { startNewPrice } from "@/lib/new-price";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -19,12 +20,9 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  // Already on the price page, a normal link would change nothing: load it fresh instead.
-  const startNewPrice = (e: React.MouseEvent) => {
+  const onPriceClick = (e: React.MouseEvent) => {
     setOpen(false);
-    if (pathname !== "/quote") return;
-    e.preventDefault();
-    window.location.assign("/quote");
+    startNewPrice(e, pathname);
   };
 
   return (
@@ -62,7 +60,7 @@ export function MobileMenu() {
             </ul>
           </nav>
           <div className="px-5 pb-8 pt-6 sm:px-6">
-            <ButtonLink href="/quote" size="lg" className="w-full" onClick={startNewPrice}>
+            <ButtonLink href="/quote" size="lg" className="w-full" onClick={onPriceClick}>
               See my price
             </ButtonLink>
             <div className="mt-3 grid grid-cols-2">

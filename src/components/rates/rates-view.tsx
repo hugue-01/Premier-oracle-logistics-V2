@@ -5,7 +5,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ButtonLink } from "@/components/ui/button";
 import { CenteredHero } from "@/components/ui/centered-hero";
 import { Container } from "@/components/ui/layout";
-import { segmentedList, segmentedTrigger } from "@/components/ui/segmented-tabs";
+import { segmentedListOnDark, segmentedTriggerOnDark } from "@/components/ui/segmented-tabs";
 import { FREIGHT_META } from "@/data/freight-rates";
 import { TARIFF_META } from "@/data/tariffs/rwaffa-2026";
 import { laneOptions, type FreightHow } from "@/lib/quote/places";
@@ -49,14 +49,15 @@ export function RatesView() {
   return (
     <Tabs.Root value={tab} onValueChange={(v) => setTab(v as Tab)}>
       <CenteredHero
+        navy
         title="Rates and customs fees"
         intro={<span className="max-lg:hidden">Official RWAFFA 2026 clearing fees, and freight prices as a guide.</span>}
       >
-        <Tabs.List aria-label="Kind of price" className={`${segmentedList} mt-3 lg:mx-auto lg:mt-7 lg:max-w-[440px]`}>
-          <Tabs.Trigger value="customs" className={segmentedTrigger}>
+        <Tabs.List aria-label="Kind of price" className={`${segmentedListOnDark} mt-4 lg:mx-auto lg:mt-7 lg:max-w-[440px]`}>
+          <Tabs.Trigger value="customs" className={segmentedTriggerOnDark}>
             Customs fees
           </Tabs.Trigger>
-          <Tabs.Trigger value="freight" className={segmentedTrigger}>
+          <Tabs.Trigger value="freight" className={segmentedTriggerOnDark}>
             Freight
           </Tabs.Trigger>
         </Tabs.List>

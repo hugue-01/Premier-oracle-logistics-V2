@@ -37,12 +37,13 @@ export function HowAndProof() {
       </Section>
       <Section className="order-1 lg:order-2 lg:bg-mist">
         <Container className="grid gap-5 lg:grid-cols-2 lg:items-center lg:gap-16">
-          {/* Photo supplied by the client (2026-12-03). Low resolution: swap for a larger original when available. */}
+          {/* Photo supplied by the client (2026-12-03), enlarged 2x. Swap for a larger original when available. */}
           <Image
             src="/photos/container-ship-at-sea.jpg"
             alt="Container ship at sea"
-            width={738}
-            height={402}
+            width={1476}
+            height={804}
+            quality={90}
             sizes="(min-width: 1024px) 560px, 100vw"
             className="h-[190px] w-full rounded-panel object-cover lg:h-[300px]"
           />
