@@ -31,7 +31,7 @@ export default function RoutesPage() {
   return (
     <>
       <CenteredHero
-        navy
+        eyebrow="Routes"
         title="How cargo reaches Rwanda"
         intro={<span className="max-lg:hidden">Landed at an East African port and trucked in, or flown straight to Kigali.</span>}
       >

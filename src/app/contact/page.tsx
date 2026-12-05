@@ -50,7 +50,7 @@ export default function ContactPage() {
   return (
     <>
       <CenteredHero
-        navy
+        eyebrow="Contact"
         title="Talk to the team"
         intro={
           <>
@@ -63,7 +63,7 @@ export default function ContactPage() {
             <WhatsAppGlyph className="size-[22px]" />
             Chat on WhatsApp
           </ButtonLink>
-          <ButtonLink href={site.phoneHref} variant="inverse" size="lg">
+          <ButtonLink href={site.phoneHref} variant="secondary" size="lg">
             <Phone aria-hidden className="size-5" />
             Call the office
           </ButtonLink>

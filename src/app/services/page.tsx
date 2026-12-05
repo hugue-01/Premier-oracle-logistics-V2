@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <CenteredHero navy title="Services" intro="Five services, one team. Use one or all." />
+      <CenteredHero eyebrow="Services" title="Five services, one team" intro="Use one or all. One contact follows your cargo from the port of loading to your door." />
       <Container className="pb-10 pt-2 lg:py-10">
         <ul>
           {SERVICES.map((s) => (
