@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
-import { Container, Section, SectionHeading, Split } from "@/components/ui/layout";
-import { PageHeader } from "@/components/ui/page-header";
-import { Table, Td, Th } from "@/components/ui/table";
+import { Container, Section } from "@/components/ui/layout";
+import { DetailGrid } from "@/components/ui/detail-grid";
+import { CheckList, PriceList, textLink, type PriceRow } from "@/components/ui/lists";
+import { WhatsAppGlyph } from "@/components/ui/whatsapp-glyph";
 import { CorridorLine } from "@/components/corridor-line";
-import { ServiceIcon } from "@/components/service-icon";
 import { FaqAccordion } from "@/components/home/faq-accordion";
-import { ClosingCta } from "@/components/home/closing-cta";
-import { SERVICES } from "@/data/services";
+import { SERVICES, type ServiceDetail } from "@/data/services";
 import { SERVICE_PAGES } from "@/data/service-pages";
+import { KEY_FEES } from "@/data/key-fees";
 import { tariffItem } from "@/data/tariffs/rwaffa-2026";
+import { cn } from "@/lib/cn";
 import { money } from "@/lib/format";
 import { whatsappLink } from "@/lib/site";
 
@@ -32,161 +33,125 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+const h2 = "text-[28px] lg:text-[32px]";
+
+/** Prices for the side card. Services that are quoted case by case have none, and show what you get instead. */
+function feeRows(service: ServiceDetail): PriceRow[] {
+  if (service.slug === "customs-clearing") return KEY_FEES;
+  return (SERVICE_PAGES[service.slug].tariffItems ?? []).map((id) => {
+    const t = tariffItem(id);
+    return { label: t.plain, value: t.amount === null ? "To confirm" : money(t.amount, t.currency), note: t.basis };
+  });
+}
+
+function SideCard({ service }: { service: ServiceDetail }) {
+  const rows = feeRows(service);
+  return (
+    <div className={cn("rounded-panel border border-line bg-white p-5 lg:p-7", !rows.length && "max-lg:hidden")}>
+      <h2 className="text-[24px]">{rows.length ? "What it costs" : "What you get"}</h2>
+      {rows.length ? (
+        <>
+          <PriceList rows={rows} className="mt-2" />
+          <p className="mt-3.5 text-[15px] text-muted">Clearing fees before VAT. Duties are separate.</p>
+          <Link href="/rates#customs" className={textLink}>
+            See all customs fees
+          </Link>
+        </>
+      ) : (
+        <CheckList items={service.facts} className="mt-4" />
+      )}
+    </div>
+  );
+}
+
+function Opening({ service, lead }: { service: ServiceDetail; lead: string }) {
+  return (
+    <section className="-mt-[72px] pb-8 pt-[80px] lg:bg-mist lg:pb-14 lg:pt-[120px]">
+      <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-2 lg:items-center">
+        <div>
+          <Link href="/services" className="inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-navy-800 hover:underline">
+            <ArrowLeft aria-hidden className="size-[18px]" />
+            All services
+          </Link>
+          <h1 className="mt-1 text-[38px] leading-[1.1] lg:mt-2 lg:text-[56px]">{service.title}</h1>
+          <p className="mt-3 text-muted lg:mt-4 lg:text-lead">{lead}</p>
+          <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
+            <ButtonLink href={service.quoteHref} size="lg" className="max-lg:w-full">
+              {service.slug === "customs-clearing" ? "See my fee" : "See my price"}
+            </ButtonLink>
+            <ButtonLink
+              href={whatsappLink(`Hello Premier Oracle, I have a question about ${service.title.toLowerCase()}.`)}
+              size="lg"
+              variant="secondary"
+              className="max-lg:hidden"
+            >
+              <WhatsAppGlyph className="size-5 text-[#128c4a]" />
+              Ask on WhatsApp
+            </ButtonLink>
+          </div>
+        </div>
+        <SideCard service={service} />
+      </Container>
+    </section>
+  );
+}
+
+function Documents({ items }: { items: string[] }) {
+  return (
+    <div>
+      <h2 className={h2}>Documents you&apos;ll need</h2>
+      <ul className="mt-4 border-t border-navy-800 lg:mt-5">
+        {items.map((d) => (
+          <li key={d} className="border-b border-line py-3">
+            {d}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const s = SERVICES.find((x) => x.slug === slug);
-  if (!s) notFound();
-  const page = SERVICE_PAGES[s.slug];
-  const others = SERVICES.filter((x) => x.slug !== s.slug);
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
+  const service = SERVICES.find((x) => x.slug === slug);
+  if (!service) notFound();
+  const page = SERVICE_PAGES[service.slug];
+  const crumbs = [
+    { href: "/services", label: "Services" },
+    { href: `/services/${service.slug}`, label: service.title },
+  ];
 
   return (
     <>
-      <PageHeader
-        crumbs={[
-          { href: "/services", label: "Services" },
-          { href: `/services/${s.slug}`, label: s.title },
-        ]}
-        title={s.title}
-        intro={page.lead}
-        actions={
-          <>
-            <ButtonLink href={s.quoteHref} size="lg">
-              Price this service
-            </ButtonLink>
-            <ButtonLink href={whatsappLink(`Hello Premier Oracle, I have a question about ${s.title.toLowerCase()}.`)} size="lg" variant="secondary">
-              Ask on WhatsApp
-            </ButtonLink>
-          </>
-        }
-        aside={
-          <div className="rounded-panel bg-navy-800 p-6 text-white sm:p-8">
-            <ServiceIcon name={s.icon} className="size-8 text-white" />
-            <p className="font-wide mt-5 text-h4 font-extrabold">{s.short}</p>
-            <ul className="mt-5 space-y-2.5">
-              {s.facts.map((f) => (
-                <li key={f} className="flex gap-3 text-[15px] text-white/85">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-red-400" strokeWidth={3} />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
-      />
+      <BreadcrumbJsonLd crumbs={crumbs} />
+      <Opening service={service} lead={page.lead} />
+
+      <Section>
+        <Container>
+          <h2 className="text-[28px] lg:text-[40px]">What&apos;s included</h2>
+          <DetailGrid items={page.included} />
+        </Container>
+      </Section>
 
       <Section tone="mist">
         <Container>
-          <SectionHeading center title="What's included" />
-          <dl className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {page.included.map((i) => (
-              <div key={i.title} className="border-t-2 border-navy-800 pt-5">
-                <dt className="text-[1.15rem] font-bold text-navy-800">{i.title}</dt>
-                <dd className="mt-1 text-[15px] text-muted">{i.body}</dd>
-              </div>
-            ))}
-          </dl>
+          <h2 className="text-[28px] lg:text-center lg:text-[40px]">How it works</h2>
+          <CorridorLine label={`${service.title} steps`} stations={page.steps} centered className="mt-5 lg:mt-10" />
         </Container>
       </Section>
 
       <Section>
-        <Container>
-          <SectionHeading title="How it works" />
-          <CorridorLine label={`${s.title} steps`} stations={page.steps} numbered className="mt-10" />
+        <Container className={page.documents ? "grid gap-x-16 gap-y-10 lg:grid-cols-2" : "max-w-[800px]"}>
+          {page.documents && <Documents items={page.documents} />}
+          <div className="min-w-0">
+            <h2 className={h2}>Questions</h2>
+            <div className="mt-2 lg:mt-5">
+              <FaqAccordion items={page.faqs} />
+            </div>
+          </div>
         </Container>
+        <FaqJsonLd items={page.faqs} />
       </Section>
-
-      {page.documents && (
-        <Section tone="mist">
-          <Container>
-            <Split
-              aside={<SectionHeading title="Documents you'll need" intro="Not sure? Send us the invoice and we'll tell you." />}
-            >
-              <ul className="divide-y divide-line border-y border-line">
-                {page.documents.map((d) => (
-                  <li key={d} className="flex gap-3 py-3.5 text-ink">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-red-600" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </Split>
-          </Container>
-        </Section>
-      )}
-
-      {page.tariffItems && (
-        <Section tone={page.documents ? "white" : "mist"}>
-          <Container>
-            <Split
-              aside={
-                <SectionHeading
-                  title="Related clearing fees"
-                  intro="RWAFFA 2026 minimum agent fees, plus 18% VAT."
-                />
-              }
-            >
-              <Table caption={`Clearing fees related to ${s.title}`}>
-                <thead>
-                  <tr>
-                    <Th>Service</Th>
-                    <Th numeric>Fee</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {page.tariffItems.map((id) => {
-                    const t = tariffItem(id);
-                    return (
-                      <tr key={id}>
-                        <Td>
-                          <span className="font-semibold text-navy-800">{t.plain}</span>
-                          <span className="block text-small text-muted">Category {t.category}, {t.basis}</span>
-                        </Td>
-                        <Td numeric>{t.amount === null ? t.note : money(t.amount, t.currency)}</Td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </Table>
-              <Link href="/rates#customs" className="mt-6 inline-block text-[15px] font-semibold text-navy-800 underline decoration-navy-200 underline-offset-4 hover:decoration-navy-800">
-                See the full customs tariff
-              </Link>
-            </Split>
-          </Container>
-        </Section>
-      )}
-
-      {/* Alternate white and mist whichever optional sections this service has */}
-      <Section tone={(page.documents ? 1 : 0) + (page.tariffItems ? 1 : 0) === 1 ? "white" : "mist"}>
-        <Container>
-          <Split aside={<SectionHeading title="Questions" />}>
-            <FaqAccordion items={page.faqs} />
-          </Split>
-          <JsonLd data={faqLd} />
-        </Container>
-      </Section>
-
-      <Section className="py-12 lg:py-16">
-        <Container>
-          <h2 className="text-h4">Other services</h2>
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {others.map((o) => (
-              <li key={o.slug} className="border-t border-line py-4">
-                <Link href={`/services/${o.slug}`} className="group flex items-center gap-3">
-                  <ServiceIcon name={o.icon} className="size-5 text-navy-700" />
-                  <span className="font-semibold text-navy-800 group-hover:underline">{o.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      <ClosingCta />
     </>
   );
 }

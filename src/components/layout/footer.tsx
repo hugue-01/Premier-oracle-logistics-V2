@@ -1,147 +1,144 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/layout";
-import { services, site, whatsappLink } from "@/lib/site";
+import { WhatsAppGlyph } from "@/components/ui/whatsapp-glyph";
+import { cn } from "@/lib/cn";
+import { mapsHref, services, site, whatsappLink } from "@/lib/site";
 
-const company = [
-  { href: "/about", label: "About us" },
-  { href: "/corridors", label: "Trade corridors" },
-  { href: "/rates", label: "Rates and tariffs" },
-  { href: "/contact", label: "Contact" },
+type FooterLink = { href: string; label: string };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  { title: "Services", links: services.map((s) => ({ href: `/services/${s.slug}`, label: s.title })) },
+  {
+    title: "Shipping",
+    links: [
+      { href: "/quote", label: "Get a price" },
+      { href: "/track", label: "Track a shipment" },
+      { href: "/book", label: "Book a shipment" },
+      { href: "/rates", label: "Rates and fees" },
+      { href: "/corridors", label: "Routes" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/contact", label: "Contact" },
+      { href: "/#faq", label: "Questions" },
+    ],
+  },
 ];
-const support = [
-  { href: "/track", label: "Track a shipment" },
-  { href: "/quote", label: "Get a quote" },
-  { href: "/book", label: "Book a shipment" },
-  { href: "/rates#customs", label: "Customs fees (RWAFFA 2026)" },
-];
-const legal = [
+
+const LEGAL: FooterLink[] = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/cookies", label: "Cookies" },
   { href: "/shipping-policy", label: "Shipping policy" },
 ];
 
-export function Footer() {
+const CONTACT = [
+  { icon: Phone, href: site.phoneHref, label: site.phone },
+  { icon: WhatsAppGlyph, href: whatsappLink(), label: "WhatsApp" },
+  { icon: Mail, href: `mailto:${site.email}`, label: site.email },
+];
+
+const link = "text-navy-200 underline-offset-4 transition-colors hover:text-white hover:underline";
+
+/** One stop on the red route line that runs across the footer and ends at the Kigali office. */
+function Stop({ title, last, className, children }: { title: string; last?: boolean; className?: string; children: ReactNode }) {
   return (
-    <footer className="bg-navy-900 text-white">
-      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]">
-        <div>
-          <Logo onDark />
-          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/70">
-            Freight forwarding, air and sea cargo, trucking, warehousing and customs clearing, run from Kigali.
-          </p>
-          {/* Brand lockup from the badge: the only place the split-colour tagline appears. */}
-          <p className="font-wide mt-6 text-[19px] font-extrabold italic leading-tight">
-            Your Cargo… <span className="text-red-400">Our Priority!</span>
-          </p>
-        </div>
-
-        <FooterCol title="Services">
-          {services.map((s) => (
-            <FooterLink key={s.slug} href={`/services/${s.slug}`}>
-              {s.title}
-            </FooterLink>
-          ))}
-        </FooterCol>
-
-        <FooterCol title="Company">
-          {company.map((l) => (
-            <FooterLink key={l.href} href={l.href}>
-              {l.label}
-            </FooterLink>
-          ))}
-        </FooterCol>
-
-        <FooterCol title="Help">
-          {support.map((l) => (
-            <FooterLink key={l.href} href={l.href}>
-              {l.label}
-            </FooterLink>
-          ))}
-        </FooterCol>
-
-        <FooterCol title="Talk to us">
-          <ContactRow icon={Phone} href={site.phoneHref}>
-            {site.phone}
-          </ContactRow>
-          <ContactRow icon={MessageCircle} href={whatsappLink()}>
-            WhatsApp
-          </ContactRow>
-          <ContactRow icon={Mail} href={`mailto:${site.email}`}>
-            {site.email}
-          </ContactRow>
-          <ContactRow icon={MapPin}>{site.address}</ContactRow>
-          <ContactRow icon={Clock}>{site.hours}</ContactRow>
-        </FooterCol>
-      </Container>
-
-      <div className="border-t border-white/10">
-        {/* bottom/right padding keeps the floating WhatsApp button clear of the legal links */}
-        <Container className="flex flex-col gap-3 pb-24 pt-6 text-small text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-6 sm:pr-56">
-
-          <p>
-            © {new Date().getFullYear()} {site.name} All rights reserved.
-          </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {legal.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-white">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </div>
-    </footer>
-  );
-}
-
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h2 className="font-semiwide mb-4 text-[15px] font-bold tracking-normal text-white">{title}</h2>
-      <ul className="space-y-2.5">{children}</ul>
+    <div className={cn("relative pt-8", className)}>
+      <span aria-hidden className={cn("absolute left-0 top-[7px] h-0.5 bg-red-600", last ? "hidden" : "w-full")} />
+      <span
+        aria-hidden
+        className={cn("absolute left-0 top-0 size-4 rounded-full border-2 border-red-600", last ? "bg-white ring-4 ring-red-600/30" : "bg-navy-900")}
+      />
+      <h2 className="text-[17px] font-bold tracking-normal text-white">{title}</h2>
+      <div className="mt-2 text-[16px]">{children}</div>
     </div>
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+function Office() {
   return (
-    <li>
-      <Link href={href} className="text-[15px] text-white/70 transition-colors hover:text-white">
-        {children}
-      </Link>
-    </li>
+    <address className="grid gap-3 pt-2 not-italic text-navy-200">
+      <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={link}>
+        {site.address}
+      </a>
+      <span>
+        {site.hours.split(", ").map((h) => (
+          <span key={h} className="block">
+            {h}
+          </span>
+        ))}
+      </span>
+    </address>
   );
 }
 
-function ContactRow({
-  icon: Icon,
-  href,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  href?: string;
-  children: React.ReactNode;
-}) {
-  const inner = (
-    <>
-      <Icon className="mt-1 size-4 shrink-0 text-white/50" />
-      <span>{children}</span>
-    </>
-  );
+function TopRow() {
   return (
-    <li>
-      {href ? (
-        <a href={href} className="flex gap-3 text-[15px] text-white/70 hover:text-white">
-          {inner}
-        </a>
-      ) : (
-        <span className="flex gap-3 text-[15px] text-white/70">{inner}</span>
-      )}
-    </li>
+    <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <Logo onDark />
+        {/* Brand lockup from the badge: the only place the split-colour tagline appears. */}
+        <p className="mt-6 text-[27px] font-extrabold italic leading-[1.1] tracking-[-0.02em] text-white lg:text-[40px] xl:text-[44px]">
+          Your Cargo… <span className="whitespace-nowrap text-red-400">Our Priority!</span>
+        </p>
+      </div>
+      <ul className="grid xl:flex xl:gap-8 xl:pb-1">
+        {CONTACT.map((c) => (
+          <li key={c.label}>
+            <a href={c.href} className="inline-flex min-h-11 items-center gap-3 font-semibold text-white underline-offset-4 hover:underline">
+              <c.icon aria-hidden className="size-5 shrink-0 text-red-400" />
+              {c.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-navy-900">
+      <Container className="pb-8 pt-12 lg:pt-16">
+        <TopRow />
+        <div className="mt-10 grid grid-cols-2 gap-y-9 lg:mt-14 lg:grid-cols-4">
+          {COLUMNS.map((c) => (
+            <Stop key={c.title} title={c.title} className="pr-4">
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={cn(link, "flex min-h-11 items-center leading-snug lg:min-h-9")}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Stop>
+          ))}
+          <Stop title="Kigali office" last>
+            <Office />
+          </Stop>
+        </div>
+      </Container>
+      <div className="border-t border-white/15">
+        {/* Right padding keeps the round WhatsApp button off the links */}
+        <Container className="flex flex-wrap items-center gap-x-7 gap-y-1 py-5 pr-24 lg:pr-24 min-[1360px]:pr-8 text-[15px] text-navy-200">
+          <p className="w-full lg:mr-auto lg:w-auto">
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          {LEGAL.map((l) => (
+            <Link key={l.href} href={l.href} className={cn(link, "inline-flex min-h-11 items-center")}>
+              {l.label}
+            </Link>
+          ))}
+        </Container>
+      </div>
+    </footer>
   );
 }

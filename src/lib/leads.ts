@@ -1,7 +1,9 @@
 import "server-only";
-import { z as zod, type z } from "zod";
+import type { z } from "zod";
 import { sendLeadEmail } from "@/lib/mail";
 import { TURNSTILE_ERROR, TURNSTILE_FIELD, verifyTurnstile } from "@/lib/turnstile";
+
+export { leadFields } from "@/lib/lead-schemas";
 
 export type LeadState =
   | { status: "idle" }
@@ -50,16 +52,3 @@ export async function handleLead<S extends z.ZodType<Record<string, unknown>>>(
   }
   return { status: "sent", name: name.split(" ")[0] };
 }
-
-/** Field rules shared by every lead form. */
-export const leadFields = {
-  name: zod.string().trim().min(2, "Enter your full name.").max(120),
-  email: zod.string().trim().email("Enter an email address like name@company.com."),
-  phone: zod.string().trim().regex(/^\+?[\d\s()-]{9,20}$/, "Enter a phone number like +250 788 123 456."),
-  optionalPhone: zod
-    .string()
-    .trim()
-    .regex(/^(\+?[\d\s()-]{9,20})?$/, "Enter a phone number like +250 788 123 456.")
-    .optional(),
-  website: zod.string().max(0).optional(), // honeypot
-};

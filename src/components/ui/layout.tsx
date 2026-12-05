@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8", className)} {...props} />;
 }
 
 type Tone = "white" | "mist" | "navy";
@@ -13,7 +13,7 @@ const tones: Record<Tone, string> = {
 };
 
 export function Section({ tone = "white", className, ...props }: ComponentProps<"section"> & { tone?: Tone }) {
-  return <section className={cn("py-16 lg:py-24", tones[tone], className)} {...props} />;
+  return <section className={cn("py-10 lg:py-[72px]", tones[tone], className)} {...props} />;
 }
 
 /**
@@ -46,10 +46,24 @@ export function SectionHeading({
   );
 }
 
-export function Split({ aside, children, className }: { aside: ReactNode; children: ReactNode; className?: string }) {
+export function Split({
+  aside,
+  children,
+  center,
+  asideRight,
+  className,
+}: {
+  aside: ReactNode;
+  children: ReactNode;
+  /** Centre the two columns against each other on wide screens */
+  center?: boolean;
+  /** Show the aside on the right on wide screens. It still comes first on phones and for screen readers. */
+  asideRight?: boolean;
+  className?: string;
+}) {
   return (
-    <div className={cn("grid gap-10 lg:grid-cols-12 lg:gap-8", className)}>
-      <div className="min-w-0 lg:col-span-5">{aside}</div>
+    <div className={cn("grid gap-10 lg:grid-cols-12 lg:gap-8", center && "lg:items-center", className)}>
+      <div className={cn("min-w-0 lg:col-span-5", asideRight && "lg:order-last")}>{aside}</div>
       {/* min-w-0 lets wide children (tables) scroll inside the column instead of stretching the page */}
       <div className="min-w-0 lg:col-span-7">{children}</div>
     </div>

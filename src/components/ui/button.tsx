@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "inverse" | "ghost" | "whatsapp";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold font-semiwide whitespace-nowrap transition-[background-color,color,border-color] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-bold font-semiwide whitespace-nowrap transition-[background-color,color,border-color] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary: "bg-red-600 text-white hover:bg-red-700",
@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: "h-10 px-4 text-[14px]",
   md: "h-12 px-6 text-[15px]",
-  lg: "h-14 px-7 text-[16px]",
+  lg: "h-[52px] px-[22px] text-[17px]",
 };
 
 type Common = { variant?: Variant; size?: Size; className?: string; children: ReactNode };

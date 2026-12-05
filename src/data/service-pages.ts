@@ -127,7 +127,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
   "customs-clearing": {
     metaDescription:
       "Customs clearing in Rwanda at the published RWAFFA 2026 agent fees: IM4, T1, WH7, IM5 and export declarations, classification and release.",
-    lead: "Declaration, classification and release, at published RWAFFA 2026 fees.",
+    lead: "We declare your goods and get them released, at published fees.",
     included: [
       { title: "Declarations", body: "IM4, T1, WH7, IM5, export and re-export." },
       { title: "Tariff classification", body: "The right code, so the right duty applies." },
@@ -145,7 +145,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePage> = {
     ],
     documents: ["Commercial invoice", "Packing list", "Bill of lading or air waybill", "Certificate of origin, for EAC or COMESA preferences", "Import permit or certificate for regulated goods"],
     faqs: [
-      { q: "How much does clearing cost?", a: "Our agent fee depends on your cargo's category and declaration type, from the RWAFFA 2026 tariff, plus 18% VAT. Use the fee checker or the estimator for your exact case." },
+      { q: "How much does clearing cost?", a: "Our agent fee depends on your cargo's category and declaration type, from the RWAFFA 2026 tariff, plus 18% VAT. Use our price page for your exact case." },
       { q: "Are duties included in your fee?", a: "No. Duties and taxes are paid to the Rwanda Revenue Authority. We estimate them for you before your goods arrive." },
       { q: "How long does clearance take?", a: "Usually one to two working days once documents are complete and duties are paid. Inspections or missing permits can add time." },
     ],

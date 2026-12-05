@@ -322,10 +322,12 @@ export function RouteGlobe({ className }: { className?: string }) {
         if (!active) {
           const fs = home ? Math.max(12, size / 32) : Math.max(10, size / 42);
           ctx.font = `${home ? 800 : 600} ${fs}px ${font}`;
-          ctx.textAlign = (place.dx ?? 8) < 0 ? "right" : "left";
+          // Near the right edge the label moves to the other side of its dot, so it is never cut off.
+          const dx = p.x + (place.dx ?? 8) + ctx.measureText(place.name).width > size ? -8 : (place.dx ?? 8);
+          ctx.textAlign = dx < 0 ? "right" : "left";
           const faded = lit && !lit.some((li) => PLACE_LANES[i].includes(li));
           ctx.fillStyle = home ? "#ffffff" : `rgba(255, 255, 255, ${(0.45 + 0.4 * p.depth) * (faded ? 0.5 : 1)})`;
-          ctx.fillText(place.name, p.x + (place.dx ?? 8), p.y + (place.dy ?? 0));
+          ctx.fillText(place.name, p.x + dx, p.y + (place.dy ?? 0));
         }
         return { x: p.x, y: p.y, vis };
       });

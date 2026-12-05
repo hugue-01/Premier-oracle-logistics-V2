@@ -12,7 +12,7 @@ export const site = {
   phoneHref: "tel:+250700000000", // PLACEHOLDER
   whatsapp: "250700000000", // PLACEHOLDER (digits only, for wa.me)
   email: "info@premieroracle.rw", // PLACEHOLDER
-  address: "Magerwa, Gikondo, Kicukiro, Kigali, Rwanda", // Confirmed by the client (2026-12-04)
+  address: "Magerwa, Gikondo, Kicukiro, Kigali", // Confirmed by the client (2026-12-04)
   addressParts: { street: "Magerwa, Gikondo", district: "Kicukiro", city: "Kigali", country: "RW" },
   hours: "Mon–Fri 08:00–18:00, Sat 09:00–13:00", // PLACEHOLDER
   socials: {
@@ -22,6 +22,8 @@ export const site = {
     x: "#",
   },
 } as const;
+
+export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address}, Rwanda`)}`;
 
 export function whatsappLink(message = "Hello Premier Oracle, I need help with a shipment.") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -63,8 +65,9 @@ export const services = [
 export type ServiceSlug = (typeof services)[number]["slug"];
 
 export const mainNav = [
-  { href: "/rates", label: "Rates & Tariffs" },
-  { href: "/corridors", label: "Corridors" },
+  { href: "/services", label: "Services" },
+  { href: "/rates", label: "Rates" },
+  { href: "/corridors", label: "Routes" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

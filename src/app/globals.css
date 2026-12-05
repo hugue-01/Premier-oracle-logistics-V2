@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Scan only src: other folders can hold files that other tools keep locked. */
+@import "tailwindcss" source("..");
 
 /*
  * Premier Oracle design tokens (PLAN.md §6).
@@ -22,6 +23,7 @@
 
   --color-mist: #f8fafc;
   --color-line: #e2e8f0;
+  --color-edge: #94a3b8; /* borders of things you can press or type in */
   --color-ink: #0b1b3f;
   --color-muted: #55637f;
   --color-whatsapp: #25d366;

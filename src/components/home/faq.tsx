@@ -1,6 +1,8 @@
-import { Container, Section, SectionHeading, Split } from "@/components/ui/layout";
-import { JsonLd } from "@/components/seo/json-ld";
+import { ButtonLink } from "@/components/ui/button";
+import { Container, Section } from "@/components/ui/layout";
+import { FaqJsonLd } from "@/components/seo/json-ld";
 import { FaqAccordion } from "./faq-accordion";
+import { whatsappLink } from "@/lib/site";
 
 export type Faq = { q: string; a: string };
 
@@ -10,20 +12,20 @@ export const FAQS: Faq[] = [
     a: "We charge the RWAFFA 2026 agent fees plus 18% VAT. The fee depends on your cargo category and declaration type. Check any fee on the rates page.",
   },
   {
-    q: "Are customs duties and taxes included in your price?",
-    a: "No. Duties and taxes are set by the Rwanda Revenue Authority and paid to the RRA. Send us your invoice and we'll estimate them in advance.",
-  },
-  {
     q: "What documents do I need to import into Rwanda?",
     a: "Usually a commercial invoice, packing list and bill of lading or air waybill. Food, medicine and chemicals may also need a permit. Tell us your goods and we'll send the exact list.",
   },
   {
-    q: "What do IM4, T1, WH7 and IM5 mean?",
-    a: "Customs declaration types. IM4: import for use in Rwanda. T1: goods in transit. WH7: bonded warehouse. IM5: temporary import, such as project equipment.",
-  },
-  {
     q: "How long does a shipment from China to Kigali take?",
     a: "By sea, usually five to seven weeks door to door. By air, usually under a week.",
+  },
+  {
+    q: "Are customs duties and taxes included in your price?",
+    a: "No. Duties and taxes are set by the Rwanda Revenue Authority and paid to the RRA. Send us your invoice and we'll estimate them in advance.",
+  },
+  {
+    q: "What do IM4, T1, WH7 and IM5 mean?",
+    a: "Customs declaration types. IM4: import for use in Rwanda. T1: goods in transit. WH7: bonded warehouse. IM5: temporary import, such as project equipment.",
   },
   {
     q: "Do you offer discounts for regular shipments?",
@@ -35,27 +37,30 @@ export const FAQS: Faq[] = [
   },
 ];
 
+const FIRST_SHOWN = 3;
+
 export function FaqSection() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <Section id="faq">
-      <Container>
-        <Split
-          aside={
-            <SectionHeading
-              title="Common questions"
-              intro="Not here? Ask us on WhatsApp."
-            />
-          }
-        >
-          <FaqAccordion items={FAQS} />
-        </Split>
+      <Container className="grid gap-x-16 gap-y-2 lg:grid-cols-2">
+        {/* A fixed offset, not items-center: the heading must not move when an answer opens */}
+        <div className="lg:order-last lg:pt-6">
+          <h2 className="text-[28px] lg:text-[40px]">Common questions</h2>
+          <p className="mt-3.5 hidden text-lead text-muted lg:block">Not here? Ask us on WhatsApp.</p>
+          <ButtonLink
+            href={whatsappLink("Hello Premier Oracle, I have a question.")}
+            variant="whatsapp"
+            size="lg"
+            className="mt-6 max-lg:hidden"
+          >
+            Ask on WhatsApp
+          </ButtonLink>
+        </div>
+        <div className="min-w-0">
+          <FaqAccordion items={FAQS} initial={FIRST_SHOWN} />
+        </div>
       </Container>
-      <JsonLd data={jsonLd} />
+      <FaqJsonLd items={FAQS} />
     </Section>
   );
 }

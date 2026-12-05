@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Container, Section } from "@/components/ui/layout";
-import { PageHeader } from "@/components/ui/page-header";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
-import { SUBJECTS } from "@/lib/contact-subjects";
-import { site, whatsappLink } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/button";
+import { CenteredHero } from "@/components/ui/centered-hero";
+import { Container } from "@/components/ui/layout";
+import { InfoList } from "@/components/ui/lists";
+import { WhatsAppGlyph } from "@/components/ui/whatsapp-glyph";
+import { mapsHref, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -12,65 +14,73 @@ export const metadata: Metadata = {
   description: "Call, message on WhatsApp, email or visit Premier Oracle Logistics in Kigali.",
 };
 
-const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+const link = "underline-offset-4 hover:underline";
+const DETAILS = [
+  {
+    icon: Phone,
+    label: "Phone and WhatsApp",
+    value: (
+      <a href={site.phoneHref} className={link}>
+        {site.phone}
+      </a>
+    ),
+  },
+  {
+    icon: MapPin,
+    label: "Office",
+    value: (
+      <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={link}>
+        {site.address}
+      </a>
+    ),
+  },
+  { icon: Clock, label: "Opening hours", value: site.hours },
+  {
+    icon: Mail,
+    label: "Email",
+    value: (
+      <a href={`mailto:${site.email}`} className={link}>
+        {site.email}
+      </a>
+    ),
+  },
+];
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
-  const { subject } = await searchParams;
-  const defaultSubject = SUBJECTS.find((s) => s.toLowerCase().includes((subject ?? "").toLowerCase()) && subject);
-
-  const channels = [
-    { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref, note: site.hours },
-    { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: whatsappLink(), note: "Send documents and photos" },
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, note: "For quotes and documents" },
-    { icon: MapPin, label: "Office", value: site.address, href: mapsHref, note: "Get directions", external: true },
-  ];
-
+export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <CenteredHero
         title="Talk to the team"
-        intro="Call, WhatsApp or write. A person answers."
-      />
+        intro={
+          <>
+            <span className="max-lg:hidden">Call, WhatsApp or write. </span>A person answers.
+          </>
+        }
+      >
+        <div className="mt-5 grid gap-3 lg:mt-7 lg:flex lg:justify-center">
+          <ButtonLink href={whatsappLink()} variant="whatsapp" size="lg">
+            <WhatsAppGlyph className="size-[22px]" />
+            Chat on WhatsApp
+          </ButtonLink>
+          <ButtonLink href={site.phoneHref} variant="secondary" size="lg">
+            <Phone aria-hidden className="size-5" />
+            Call the office
+          </ButtonLink>
+        </div>
+      </CenteredHero>
 
-      <Section className="pt-0 lg:pt-0">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <ul className="border-t border-navy-800">
-              {channels.map((c) => (
-                <li key={c.label} className="border-b border-line">
-                  <a
-                    href={c.href}
-                    {...(c.external || c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group grid grid-cols-[auto_1fr] gap-4 py-5"
-                  >
-                    <c.icon aria-hidden className="mt-0.5 size-5 text-navy-700" />
-                    <span>
-                      <span className="block text-small text-muted">{c.label}</span>
-                      <span className="block font-semibold text-navy-800 group-hover:underline">{c.value}</span>
-                      <span className="block text-[15px] text-muted">{c.note}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li className="grid grid-cols-[auto_1fr] gap-4 border-b border-line py-5">
-                <Clock aria-hidden className="mt-0.5 size-5 text-navy-700" />
-                <span>
-                  <span className="block text-small text-muted">Opening hours</span>
-                  <span className="block font-semibold text-navy-800">{site.hours}</span>
-                </span>
-              </li>
-            </ul>
+      <div className="pt-7 lg:py-14">
+        <Container className="grid items-center gap-x-16 max-lg:px-0 lg:grid-cols-2">
+          <div className="max-lg:px-5 max-lg:pb-8 sm:max-lg:px-6">
+            <h2 className="mb-5 text-[32px] max-lg:sr-only">Visit us</h2>
+            <InfoList rows={DETAILS} />
           </div>
-
-          <div className="lg:col-span-7">
-            <div className="rounded-panel border border-line p-6 sm:p-8">
-              <h2 className="text-h3">Send a message</h2>
-              <p className="mb-8 mt-2 text-muted">For a price, the instant quote is quicker.</p>
-              <ContactForm defaultSubject={defaultSubject} />
-            </div>
+          <div className="max-lg:bg-mist max-lg:px-5 max-lg:py-8 sm:max-lg:px-6 lg:rounded-panel lg:border lg:border-line lg:p-7">
+            <h2 className="mb-[18px] text-[28px] lg:text-[32px]">Write to us</h2>
+            <ContactForm />
           </div>
         </Container>
-      </Section>
+      </div>
     </>
   );
 }

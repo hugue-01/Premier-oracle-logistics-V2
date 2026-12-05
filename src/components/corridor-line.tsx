@@ -25,6 +25,7 @@ export function CorridorLine({
   className,
   label,
   vertical,
+  centered,
 }: {
   stations: Station[];
   current?: number;
@@ -35,8 +36,11 @@ export function CorridorLine({
   label: string;
   /** Always vertical, e.g. in a narrow sidebar */
   vertical?: boolean;
+  /** From `sm`, centre each station under its dot so the line sits evenly across the width */
+  centered?: boolean;
 }) {
   const h = !vertical;
+  const mid = h && centered;
   const last = stations.length - 1;
   const lit = (i: number) => current === undefined || i <= current;
   return (
@@ -54,7 +58,7 @@ export function CorridorLine({
           <li
             key={s.name + i}
             aria-current={isCurrent ? "step" : undefined}
-            className={cn("relative pb-8 pl-9 last:pb-0", h && "sm:pb-0 sm:pl-0 sm:pr-4")}
+            className={cn("relative pb-6 pl-8 last:pb-0", h && "sm:pb-0 sm:pl-0 sm:pr-4", mid && "sm:px-2 sm:text-center")}
           >
             {/* leg to the next station */}
             {i < last && (
@@ -63,6 +67,7 @@ export function CorridorLine({
                 className={cn(
                   "absolute left-[7px] top-4 h-full w-0.5",
                   h && "sm:left-4 sm:top-[7px] sm:h-0.5 sm:w-full",
+                  mid && "sm:left-1/2",
                   onDark ? "bg-white/20" : "bg-navy-100",
                 )}
               >
@@ -84,7 +89,8 @@ export function CorridorLine({
               className={cn(
                 "absolute left-0 top-0 grid size-4 place-items-center rounded-full border-2",
                 isLit ? "border-red-600 bg-red-600" : onDark ? "border-white/40 bg-navy-800" : "border-navy-200 bg-white",
-                isCurrent && (onDark ? "bg-navy-800 ring-4 ring-red-600/30" : "bg-white ring-4 ring-red-600/20"),
+                isCurrent && "ring-4 ring-red-600/20",
+                mid && "sm:left-[calc(50%-8px)]",
                 animate && "animate-[fade-in_240ms_both]",
               )}
               style={animate ? delay : undefined}

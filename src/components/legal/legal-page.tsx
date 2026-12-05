@@ -1,8 +1,17 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { Container } from "@/components/ui/layout";
+import { textLink } from "@/components/ui/lists";
 import { LEGAL_REVIEWED, LEGAL_UPDATED, type LegalDoc } from "@/data/legal";
 import { formatDate } from "@/lib/format";
+
+const POLICIES = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/shipping-policy", label: "Shipping policy" },
+];
 
 export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNode }) {
   return (
@@ -28,6 +37,13 @@ export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNo
           </section>
         ))}
         {children}
+        <nav aria-label="Other policies" className="mt-12 flex flex-wrap gap-x-6 border-t border-line pt-4">
+          {POLICIES.map((l) => (
+            <Link key={l.href} href={l.href} className={textLink}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
       </article>
     </Container>
   );

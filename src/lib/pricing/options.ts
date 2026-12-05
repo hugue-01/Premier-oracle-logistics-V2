@@ -1,7 +1,7 @@
 import type { CargoKind, Declaration } from "./types";
 
 export const CARGO_OPTIONS: { value: CargoKind; label: string }[] = [
-  { value: "general", label: "Most goods (general cargo)" },
+  { value: "general", label: "General cargo" },
   { value: "basic", label: "Food, fertilizer, cement or construction metals" },
   { value: "horticulture", label: "Horticulture export" },
   { value: "motor-vehicle", label: "Car or other motor vehicle" },

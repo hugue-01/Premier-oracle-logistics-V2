@@ -1,5 +1,6 @@
 import "server-only";
 
+const TIMEOUT_MS = 10_000;
 export const TURNSTILE_FIELD = "cf-turnstile-response";
 
 /**
@@ -15,7 +16,11 @@ export async function verifyTurnstile(form: FormData): Promise<boolean> {
     const body = new FormData();
     body.append("secret", secret);
     body.append("response", token);
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
     const data = (await res.json()) as { success?: boolean };
     return data.success === true;
   } catch (e) {

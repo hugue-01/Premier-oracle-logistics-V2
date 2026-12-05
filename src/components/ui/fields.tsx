@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, type ReactNode, type ComponentProps } from "react";
+import { useId, useState, type ReactNode, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
-  "h-12 w-full rounded-control border border-line bg-mist px-3 text-[16px] text-ink transition-colors placeholder:text-muted hover:border-navy-200 focus:border-navy-700 focus:bg-white focus:outline-none aria-[invalid=true]:border-red-600";
+  "h-[50px] w-full rounded-control border border-edge bg-white px-3.5 text-[16px] font-medium text-ink transition-colors placeholder:font-normal placeholder:text-muted hover:border-navy-600 focus:border-navy-800 focus:outline-2 focus:outline-offset-0 focus:outline-navy-800 aria-[invalid=true]:border-red-600";
 
 export function Field({
   label,
@@ -25,10 +25,10 @@ export function Field({
   const describedBy = [hintId, errId].filter(Boolean).join(" ") || undefined;
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-[15px] font-semibold text-navy-800">
+      <label htmlFor={id} className="block text-[15px] font-bold text-navy-800">
         {label}
       </label>
-      <div className="mt-2">{children({ id, describedBy, invalid: !!error })}</div>
+      <div className="mt-1.5">{children({ id, describedBy, invalid: !!error })}</div>
       {hint && (
         <p id={hintId} className="mt-1.5 text-small text-muted">
           {hint}
@@ -76,6 +76,8 @@ export function NumberInput({
   onChange: (n: number) => void;
   suffix?: string;
 }) {
+  // What is being typed, so the box can be emptied. On leaving, it shows the number that is really used.
+  const [draft, setDraft] = useState<string | null>(null);
   return (
     <div className="relative">
       <input
@@ -83,12 +85,14 @@ export function NumberInput({
         inputMode="decimal"
         min={min}
         step={step}
-        value={Number.isFinite(value) ? value : ""}
+        value={draft ?? value}
         onChange={(e) => {
+          setDraft(e.target.value);
           const n = parseFloat(e.target.value);
-          onChange(Number.isFinite(n) ? Math.max(Number(min), n) : 0);
+          onChange(Number.isFinite(n) ? Math.max(Number(min), n) : Number(min));
         }}
-        className={cn(control, "tnum", suffix && "pr-14")}
+        onBlur={() => setDraft(null)}
+        className={cn(control, suffix && "pr-14")}
         {...props}
       />
       {suffix && (
@@ -127,14 +131,15 @@ export function Check({
   );
 }
 
-/** Segmented choice built on native radios, so it is keyboard and screen-reader friendly. */
-export function Segmented<T extends string>({
+/** Two-column grid of big choices, built on native radios. */
+export function Choices<T extends string>({
   name,
   legend,
   value,
   options,
   onChange,
   className,
+  columns = 2,
 }: {
   name: string;
   legend: string;
@@ -142,13 +147,14 @@ export function Segmented<T extends string>({
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
   className?: string;
+  columns?: 2 | 3;
 }) {
   return (
-    <fieldset className={className}>
-      <legend className="mb-2 text-[15px] font-semibold text-navy-800">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+    <fieldset className={cn("min-w-0", className)}>
+      <legend className="mb-1.5 text-[15px] font-bold text-navy-800">{legend}</legend>
+      <div className={cn("grid gap-2", columns === 3 ? "grid-cols-3" : "grid-cols-2")}>
         {options.map((o) => (
-          <label key={o.value} className="relative">
+          <label key={o.value} className={cn("relative", columns === 2 && "last:odd:col-span-2")}>
             <input
               type="radio"
               name={name}
@@ -157,7 +163,7 @@ export function Segmented<T extends string>({
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
-            <span className="flex h-11 cursor-pointer items-center rounded-full border border-line bg-white px-4 text-[15px] font-semibold text-muted transition-colors hover:border-navy-200 hover:text-navy-800 peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-red-600">
+            <span className="flex min-h-12 cursor-pointer items-center justify-center rounded-control border border-edge bg-white px-2 text-center text-[16px] font-semibold text-navy-800 transition-colors hover:border-navy-800 peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-red-600">
               {o.label}
             </span>
           </label>

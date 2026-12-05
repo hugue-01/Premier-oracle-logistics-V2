@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Clock, Globe2, Handshake, ShieldCheck, Smile } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
-import { Container, Section, SectionHeading, Split } from "@/components/ui/layout";
-import { Services } from "@/components/home/services";
-import { PageHeader } from "@/components/ui/page-header";
+import Image from "next/image";
+import { Clock, Earth, Handshake, MapPin, ShieldCheck, Smile } from "lucide-react";
 import { Emblem } from "@/components/brand/logo";
-import { Metrics, Testimonials } from "@/components/home/proof";
-import { ClosingCta } from "@/components/home/closing-cta";
+import { CenteredHero } from "@/components/ui/centered-hero";
+import { Container, Section } from "@/components/ui/layout";
+import { InfoList } from "@/components/ui/lists";
+import { TEAM_PHOTO } from "@/data/company";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,112 +15,95 @@ export const metadata: Metadata = {
     "Premier Oracle Logistics Ltd. is a Kigali-based freight forwarder and customs agent connecting Rwandan businesses with suppliers and markets worldwide.",
 };
 
-// Values are the five printed on Premier Oracle's own brand badge.
-const values = [
+// The five values printed on Premier Oracle's own brand badge.
+const VALUES = [
   { icon: ShieldCheck, title: "Safety first", body: "Secured, insured on request, handled with care." },
-  { icon: Clock, title: "On-time delivery", body: "Planned around your deadline. Early warning if plans change." },
+  { icon: Clock, title: "On-time delivery", body: "Planned around your deadline." },
   { icon: Handshake, title: "Trusted partner", body: "Published fees and straight answers." },
-  { icon: Globe2, title: "Global reach", body: "Asia, the Gulf, India and Europe, to your door in Rwanda." },
+  { icon: Earth, title: "Global reach", body: "Asia, the Gulf, India and Europe." },
   { icon: Smile, title: "Customer satisfaction", body: "One team that knows your shipment." },
 ];
+
+// PLACEHOLDER: drafted from the brand badge; confirm wording with Premier Oracle.
+const PURPOSE = [
+  { title: "Our mission", body: "Move your cargo safely, on time and at a price you can check." },
+  { title: "Our vision", body: "The most trusted link between Rwandan businesses and the world." },
+];
+
+const OFFICE = [
+  { icon: MapPin, label: "Office", value: site.address },
+  { icon: Clock, label: "Opening hours", value: site.hours },
+];
+
+function TeamPhoto() {
+  return (
+    <div>
+      <h2 className="mb-4 text-[28px] lg:sr-only">The people behind it</h2>
+      <Image
+        src={TEAM_PHOTO}
+        alt="The Premier Oracle team"
+        width={1120}
+        height={640}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        className="h-[220px] w-full rounded-panel object-cover lg:h-[320px]"
+      />
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
+      <CenteredHero
+        centerOnPhone
+        mark={<Emblem className="h-20 w-auto lg:h-[104px]" />}
         title="Logistics solutions for a connected world"
-        intro="A Kigali freight forwarder and customs agent. We move your goods to and from Rwanda and clear them at published fees."
-        aside={
-          <div className="flex items-center justify-center rounded-panel border border-line bg-mist p-10">
-            <Emblem className="h-32 w-auto" />
-          </div>
+        intro={
+          <>
+            A Kigali freight forwarder and customs agent.
+            <span className="max-lg:hidden"> We move your goods and clear them at published fees.</span>
+          </>
         }
       />
 
-      {/* PLACEHOLDER: mission and vision drafted from the brand badge; confirm wording with Premier Oracle. */}
-      <Section tone="navy">
-        <Container className="grid gap-12 md:grid-cols-2">
-          <div>
-            <h2 className="text-h3">Our mission</h2>
-            <p className="mt-4 text-lead leading-relaxed text-white/80">
-              Move your cargo safely, on time and at a price you can check.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-h3">Our vision</h2>
-            <p className="mt-4 text-lead leading-relaxed text-white/80">
-              The most trusted link between Rwandan businesses and the world.
-            </p>
-          </div>
-          <p className="font-wide text-h4 font-extrabold italic md:col-span-2">
-            Your Cargo… <span className="text-red-400">Our Priority!</span>
-          </p>
+      <section className="bg-navy-800 py-8 lg:py-[52px]">
+        <Container className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+          {PURPOSE.map((p) => (
+            <div key={p.title}>
+              <h2 className="text-[22px] text-white">{p.title}</h2>
+              <p className="mt-2 text-[#c9d4ec]">{p.body}</p>
+            </div>
+          ))}
         </Container>
-      </Section>
+      </section>
 
       <Section>
         <Container>
-          <SectionHeading center title="What we stand for" intro="Five values from our badge, applied to every shipment." />
-          <ul className="mt-12 grid gap-x-6 gap-y-10 border-t border-navy-800 pt-10 sm:grid-cols-2 lg:grid-cols-5">
-            {values.map((v) => (
-              <li key={v.title}>
-                <v.icon aria-hidden className="size-7 text-red-600" strokeWidth={1.75} />
-                <h3 className="mt-4 text-[1.15rem]">{v.title}</h3>
-                <p className="mt-1 text-[15px] leading-snug text-muted">{v.body}</p>
+          <h2 className="text-[28px] lg:text-center lg:text-[40px]">What we stand for</h2>
+          <ul className="mt-2 lg:mt-10 lg:grid lg:grid-cols-5 lg:gap-7">
+            {VALUES.map((v) => (
+              <li key={v.title} className="flex gap-4 border-b border-line py-3.5 lg:block lg:border-0 lg:py-0">
+                <v.icon aria-hidden className="size-[26px] shrink-0 text-red-600 lg:size-[30px]" />
+                <div className="lg:mt-3">
+                  <h3 className="text-body leading-normal lg:text-[18px]">{v.title}</h3>
+                  <p className="text-[16px] text-muted">{v.body}</p>
+                </div>
               </li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      <Metrics />
-
-      <div className="bg-mist">
-        <Services />
-      </div>
-
-      <Section>
-        <Container>
-          <Split
-            aside={
-              <SectionHeading
-                title="Based in Kigali"
-                intro="Working both corridors and Kigali International Airport."
-              />
-            }
-          >
-            <dl className="grid gap-x-10 sm:grid-cols-2">
-              <div className="border-t border-navy-800 py-5">
-                <dt className="text-small text-muted">Office</dt>
-                <dd className="mt-1 font-semibold text-navy-800">{site.address}</dd>
-              </div>
-              <div className="border-t border-navy-800 py-5">
-                <dt className="text-small text-muted">Opening hours</dt>
-                <dd className="mt-1 font-semibold text-navy-800">{site.hours}</dd>
-              </div>
-              <div className="border-t border-line py-5">
-                <dt className="text-small text-muted">Sea ports used</dt>
-                <dd className="mt-1 font-semibold text-navy-800">Dar es Salaam and Mombasa</dd>
-              </div>
-              <div className="border-t border-line py-5">
-                <dt className="text-small text-muted">Customs fees</dt>
-                <dd className="mt-1 font-semibold text-navy-800">RWAFFA 2026 tariff</dd>
-              </div>
-            </dl>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" variant="secondary">
-                Contact the team
-              </ButtonLink>
-              <ButtonLink href="/corridors" variant="ghost">
-                See our routes
-              </ButtonLink>
-            </div>
-          </Split>
+      <Section tone="mist" className={TEAM_PHOTO ? "max-lg:bg-white max-lg:pt-0" : "max-lg:hidden"}>
+        <Container className="grid items-center gap-16 lg:grid-cols-2">
+          {TEAM_PHOTO && <TeamPhoto />}
+          <h2 className={`text-[40px] max-lg:hidden ${TEAM_PHOTO ? "hidden" : ""}`}>Based in Kigali</h2>
+          <div className="max-lg:hidden">
+            {TEAM_PHOTO && <h2 className="mb-6 text-[40px]">Based in Kigali</h2>}
+            <InfoList rows={OFFICE} />
+          </div>
         </Container>
       </Section>
-
-      <Testimonials />
-      <ClosingCta />
     </>
   );
 }
