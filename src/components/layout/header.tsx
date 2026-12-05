@@ -72,12 +72,11 @@ export function Header() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
-          <Link href="/track" className={actionLink}>
-            <PackageSearch aria-hidden className="size-5" />
-            Track
+          <Link href="/track" aria-label="Track a shipment" title="Track a shipment" className={trackLink}>
+            <PackageSearch aria-hidden className="size-6" />
           </Link>
           <ButtonLink href="/quote" onClick={(e) => startNewPrice(e, pathname)}>
-            Get a quote
+            Get an instant quote
           </ButtonLink>
         </div>
 
@@ -90,5 +89,6 @@ export function Header() {
 const navLink =
   "relative inline-flex h-11 items-center whitespace-nowrap px-3.5 text-[16px] font-medium text-[var(--hdr-fg)] after:absolute after:inset-x-3.5 after:-bottom-[14px] after:h-0.5 after:scale-x-0 after:bg-red-600 after:transition-transform after:duration-200 hover:after:scale-x-100";
 const navActive = "after:scale-x-100";
-const actionLink = "inline-flex min-h-11 items-center gap-2 text-[16px] font-bold text-[var(--hdr-fg)] underline-offset-4 hover:underline";
+const trackLink =
+  "grid size-11 place-items-center rounded-full text-[var(--hdr-fg)] transition-colors hover:bg-navy-800/10";
 const FADE_PX = 96;
